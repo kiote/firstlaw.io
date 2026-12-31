@@ -7,3 +7,7 @@ resources/_gen/
 
 # OS files
 .DS_Store
+
+# Internal landing strategy/reference material (preserve locally; never publish)
+/landing/brief/
+/landing/reference/

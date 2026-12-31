@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">First Law of Robotics avatar</title>
+  <desc id="desc">Retrofuturist 01 index mark on a warm ivory field.</desc>
+  <rect width="1024" height="1024" rx="96" fill="#F4EFE3"/>
+  <g transform="translate(268 244)">
+    <path d="M0 0V500H488" fill="none" stroke="#C45B40" stroke-width="58" stroke-linecap="square"/>
+    <path d="M0 500H488" fill="none" stroke="#1D2638" stroke-width="58" stroke-linecap="square"/>
+    <text x="126" y="163" fill="#1D2638" font-family="FiraCode Nerd Font, DejaVu Sans Mono, monospace" font-size="112" font-weight="600">01</text>
+  </g>
+</svg>

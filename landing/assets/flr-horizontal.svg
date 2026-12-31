@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">First Law of Robotics logo</title>
+  <desc id="desc">Retrofuturist Editorial Signal identity with a 01 index mark.</desc>
+  <g transform="translate(76 96)">
+    <path d="M0 0V150H104" fill="none" stroke="#C45B40" stroke-width="18" stroke-linecap="square"/>
+    <path d="M0 150H104" fill="none" stroke="#1D2638" stroke-width="18" stroke-linecap="square"/>
+    <text x="34" y="40" fill="#1D2638" font-family="FiraCode Nerd Font, DejaVu Sans Mono, monospace" font-size="27" font-weight="600">01</text>
+  </g>
+  <g fill="#1D2638">
+    <text x="246" y="174" font-family="Latin Modern Sans Demi Cond, Lato, Arial, sans-serif" font-size="94" font-weight="600" letter-spacing="4">FIRST LAW</text>
+    <text x="250" y="232" font-family="FiraCode Nerd Font, DejaVu Sans Mono, monospace" font-size="27" font-weight="500" letter-spacing="12">OF ROBOTICS</text>
+  </g>
+</svg>
