@@ -51,6 +51,8 @@ const path = require('node:path');
       const baselineHeights = { 360: 7278, 768: 5237, 1440: 5074 };
       const reduction = 1 - layout.height / baselineHeights[width];
       assert.ok(reduction >= .35 && reduction <= .45, `Height reduction at ${width}: ${reduction}`);
+      const compactHeights = { 360: 4524, 768: 3150, 1440: 3209 };
+      assert.ok(layout.height <= compactHeights[width] * 1.05, `Compact page growth exceeds 5% at ${width}: ${layout.height}`);
       assert.ok(layout.cta[0].bottom <= 800, 'Header CTA above fold');
       assert.ok(layout.cta[1].bottom <= 640, 'Hero CTA above even a 640px fold');
       assert.ok(layout.cta[2].y > layout.height * .4 && layout.cta[2].y < layout.height * .75, 'CTA at logical midpoint');

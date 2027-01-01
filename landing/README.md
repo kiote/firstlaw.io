@@ -1,6 +1,6 @@
 # First Law of Robotics — static landing page
 
-Editorial Signal identity; one productised legal/compliance workflow service. Compact homepage: quiet header → hero → contract-review offer → Diagnostic / 21-Day Pilot / Support → accountability → final email CTA. No platform, client, performance or autonomous-advice claims. No prices published.
+Editorial Signal identity; custom automation around each client’s existing legal/compliance process. Compact homepage: quiet header → hero → custom contract-review offer → Show / Build / Approve → accountability → final email CTA. No platform, client, performance or autonomous-advice claims. No prices published.
 
 The header invites visitors to **tell us about a workflow**; the hero, post-sequence midpoint and final section invite them to **request a 20-minute workflow call**. All use `mailto:robotics@firstlaw.io`, with an encoded subject. These are email requests, not a booking system. The hero and final section explain that email arranges the conversation; the final section asks visitors not to send sensitive material.
 
@@ -48,6 +48,20 @@ To regenerate the raster assets with the preview server running:
 ```sh
 NODE_PATH=/tmp/firstlaw-validation/node_modules node landing/tests/generate-assets.cjs
 ```
+
+### Custom-implementation revision
+
+The five-section structure is unchanged. Hero and SEO now say custom automation; the flagship distinguishes a custom build from a platform or advice-only engagement. The sequence covers showing the recurring process, designing/building/connecting it, and team testing/approval. Optional support remains a short, separately scoped line. No client metrics or autonomous legal decisions are claimed.
+
+Measured against the compact source before editing, in Chrome at 800px viewport height:
+
+| Width | Compact before | Revised height | Change | Hero CTA top–bottom |
+| --- | ---: | ---: | ---: | ---: |
+| 360px | 4,524px | 4,715px | +4.22% | 582.72–639.31px |
+| 768px | 3,150px | 3,264px | +3.62% | 509.75–570.34px |
+| 1440px | 3,209px | 3,133px | −2.37% | 476.92–537.52px |
+
+Existing source and browser validation passed, with added custom-copy/SEO checks and a maximum 5% growth assertion against the compact baseline. Hero CTAs remain entirely above a 640px fold. Full-page and hero screenshots at all three widths were visually inspected; no clipping, overlap or new compositional tells. Artifacts: `/tmp/firstlaw-validation/custom-before/` and `/tmp/firstlaw-validation/custom-after/` (local only). Anti-slop self-assessment remains **0/10 triggered tells; 0 compositional tells**.
 
 ## Package — no deployment performed
 
@@ -101,4 +115,4 @@ Serve this output at the domain root `https://firstlaw.io/`; metadata and the 40
 | Generic identity replacing supplied typography/palette | No |
 | Decorative/repetitive filler obscuring the offer or CTA | No |
 
-Workflow rows, commercial sequence and control ledger preserve the editorial layout. Rust is reserved for signals, with darker rust text for AA contrast. Remaining trade-off: 4,524px on mobile is still an explanation-led service page; genuine pilot evidence can be added only when available, ideally replacing copy rather than extending it.
+Workflow rows, commercial sequence and control ledger preserve the editorial layout. Rust is reserved for signals, with darker rust text for AA contrast. Remaining trade-off: 4,715px on mobile is still an explanation-led service page; genuine pilot evidence can be added only when available, ideally replacing copy rather than extending it.

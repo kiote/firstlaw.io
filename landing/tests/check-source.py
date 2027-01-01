@@ -40,6 +40,8 @@ for filename in ('index.html', '404.html'):
             file = ROOT / unquote(url.path).lstrip('/')
             assert file.exists(), f'Missing local reference: {filename}: {ref}'
     if filename == 'index.html':
+        for key in ('description', 'og:description', 'twitter:description'):
+            assert 'custom automation' in page.meta[key].lower(), f'Custom automation SEO: {key}'
         assert page.meta['og:url'] == 'https://firstlaw.io/'
         assert page.meta['og:image'] == 'https://firstlaw.io/assets/og-image.png'
         assert (ROOT / 'assets/og-image.png').is_file()
@@ -55,6 +57,12 @@ html = (ROOT / 'index.html').read_text().lower()
 for phrase in ('revolutionise', 'cutting-edge', 'seamless', 'unlock', 'transform your business', 'advokaadibüroo', 'info@firstlaw.io'):
     assert phrase not in html, f'Unsupported or prohibited copy: {phrase}'
 assert 'fictional clause' not in html
+for phrase in ('custom automation for the legal work', 'we design and build a secure workflow',
+               'your documents · your rules · your reviewers · your systems.',
+               'a custom implementation', 'not an off-the-shelf legal-ai platform or advice-only engagement',
+               'show us the process', 'we design &amp; build', 'your team approves',
+               'one or two agreed integrations', 'named reviewers approve outputs'):
+    assert phrase in html, f'Missing custom implementation message: {phrase}'
 assert 'does not decide whether a contract is legally acceptable' in html
 assert html.count('request a 20-minute workflow call <span') == 3
 assert 'tell us about a workflow <span' in html
