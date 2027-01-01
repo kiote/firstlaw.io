@@ -56,6 +56,8 @@ for filename in ('index.html', '404.html'):
     # Check decoded public copy, including metadata and encoded email subjects.
     public_copy = [*page.text, *page.title, *page.meta.values(),
                    *page.accessible_labels, *(unquote(ref) for ref in page.refs)]
+    shorthand = re.findall(r'\bFirst\s+Law\b(?!\s+of\s+Robotics\b)', ' '.join(public_copy), re.I)
+    assert not shorthand, f'{filename}: use full company name First Law of Robotics, not {shorthand}'
     sell_terms = re.findall(r'\b(?:sell|selling|sells|sold)\b', ' '.join(public_copy), re.I)
     assert not sell_terms, f'{filename}: prohibited public wording {sell_terms}; use offer or offering'
     for ref in page.refs:
@@ -75,7 +77,7 @@ for filename in ('index.html', '404.html'):
             assert 'custom ai automation' in page.meta[key].lower(), f'Custom AI automation SEO: {key}'
             for phrase in ('hosted', 'local/self-hosted', 'human approval'):
                 assert phrase in page.meta[key].lower(), f'Deployment SEO: {key}: {phrase}'
-        assert ''.join(page.title) == 'Spend less time on repetitive legal review | First Law'
+        assert ''.join(page.title) == 'Spend less time on repetitive legal review | First Law of Robotics'
         for key in ('og:title', 'twitter:title'):
             assert page.meta[key] == 'Spend less time on repetitive legal review.'
         for key in ('description', 'og:description', 'twitter:description'):
@@ -83,13 +85,14 @@ for filename in ('index.html', '404.html'):
             for phrase in ('first pass', 'source-linked findings', '21-day pilot from agreed scope', 'private-cloud'):
                 assert phrase in page.meta[key], f'Problem/benefit SEO: {key}: {phrase}'
         visible = ' '.join(page.text)
+        assert 'At the end of the pilot, your team has a working custom AI workflow for the repeatable first pass. It produces source-linked findings and routes exceptions to reviewers for judgment. You receive:' in visible, 'Explicit end-of-pilot result required'
         first_person = re.findall(r"\b(?:we(?:[’'](?:ll|re|ve|d))?|us|our|ours|ourselves|i|me|my|mine|myself)\b", visible, re.I)
         assert len(first_person) <= 3, f'Company-centred copy regression: {first_person}'
         for phrase in (
             'More than a prompt. A workflow your team can rely on.',
             'ChatGPT can help an individual review one document. A custom workflow makes that assistance a repeatable team process.',
             'ChatGPT answers a prompt. Your custom workflow applies your rules, produces a defined output, connects to your tools and routes exceptions to the right person.',
-            'First Law is not claiming to own a better model. The implementation may use OpenAI/ChatGPT or another approved hosted, private-cloud or local/self-hosted model, chosen with your team. The value is the controlled operating workflow around the model.',
+            'We are not claiming to own a better model. The implementation may use OpenAI/ChatGPT or another approved hosted, private-cloud or local/self-hosted model, chosen with your team. The value is the controlled operating workflow around the model.',
             'Discuss whether a custom workflow fits',
             'When ChatGPT may be enough.',
             'If document review is occasional and you do not need consistency, integrations or auditability, ordinary ChatGPT may be enough. Custom automation is valuable when work repeats, several people perform it, company-specific rules matter, documents are sensitive, results must enter another system, or your organisation needs a review trail and clear responsibility.',
@@ -130,7 +133,7 @@ for phrase in ('spend less time on <span>repetitive legal review.',
                'your team repeatedly extracts the same terms, checks the same clauses and routes the same exceptions. get a custom ai workflow that handles the repeatable first pass, links every finding to the source and sends exceptions to the right reviewer. your team keeps the final decision.',
                'less manual checking · more consistent reviews · clear exceptions · human approval.',
                'recurring contract review consumes skilled time: your team repeatedly extracts terms, compares them with the same playbook and chases approvals.',
-               'your custom ai workflow structures the repeatable first pass. reviewers get source-linked findings and focus on exceptions requiring judgment. your pilot includes:',
+               'at the end of the pilot, your team has a working custom ai workflow for the repeatable first pass. it produces source-linked findings and routes exceptions to reviewers for judgment. you receive:',
                'a custom implementation', 'not an off-the-shelf platform or advice-only engagement',
                'custom workflow &amp; integrations', 'source-linked review summary',
                'exception routing', 'acceptance tests &amp; staff handover',

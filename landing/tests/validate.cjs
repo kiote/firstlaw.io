@@ -12,9 +12,9 @@ const path = require('node:path');
   const output = process.env.SCREENSHOT_DIR || '/tmp/firstlaw-validation/after';
   const metrics = [];
   const fallbackMetrics = [];
-  // Captured from 7ae0097 before the ChatGPT/workflow comparison revision.
-  const baselineHeights = { 360: 5239, 768: 3518, 1440: 3328 };
-  const baselineFallbackHeights = { 360: 5135, 768: 3448, 1440: 3319 };
+  // Captured from 72ffca5 before the end-of-pilot wording clarification.
+  const baselineHeights = { 360: 5811, 768: 3912, 1440: 3558 };
+  const baselineFallbackHeights = { 360: 5736, 768: 3842, 1440: 3549 };
   const callHref = 'mailto:robotics@firstlaw.io?subject=Request%20a%2020-minute%20workflow%20call';
   fs.mkdirSync(output, { recursive: true });
   const validator = new HtmlValidate({ extends: ['html-validate:recommended'], rules: { 'typography': 'off' } });
@@ -41,7 +41,7 @@ const path = require('node:path');
       assert.equal(await page.locator('.hero-label').innerText(), 'CUSTOM AI AUTOMATION FOR LEGAL AND COMPLIANCE TEAMS.');
       assert.equal(await page.locator('.hero-copy').innerText(), 'Your team repeatedly extracts the same terms, checks the same clauses and routes the same exceptions. Get a custom AI workflow that handles the repeatable first pass, links every finding to the source and sends exceptions to the right reviewer. Your team keeps the final decision.');
       assert.equal(await page.locator('.hero-context').innerText(), 'Less manual checking · More consistent reviews · Clear exceptions · Human approval.');
-      assert.equal(await page.title(), 'Spend less time on repetitive legal review | First Law');
+      assert.equal(await page.title(), 'Spend less time on repetitive legal review | First Law of Robotics');
       for (const selector of ['h1, h2, h3', '.button, .header-contact, .text-link', '.eyebrow, .human-boundary', 'title']) {
         for (const copy of await page.locator(selector).allTextContents()) {
           assert.ok(!copy.includes('\u2014'), `Em dash forbidden: ${selector}: ${copy}`);
@@ -51,7 +51,7 @@ const path = require('node:path');
         assert.ok(!copy.includes('\u2014'), `Em dash in metadata: ${copy}`);
       }
       assert.equal(await page.locator('.workflow-problem').innerText(), 'Recurring contract review consumes skilled time: your team repeatedly extracts terms, compares them with the same playbook and chases approvals.');
-      assert.equal(await page.locator('.workflow-benefit').innerText(), 'Your custom AI workflow structures the repeatable first pass. Reviewers get source-linked findings and focus on exceptions requiring judgment. Your pilot includes:');
+      assert.equal(await page.locator('.workflow-benefit').innerText(), 'At the end of the pilot, your team has a working custom AI workflow for the repeatable first pass. It produces source-linked findings and routes exceptions to reviewers for judgment. You receive:');
       for (const key of ['og:title', 'twitter:title']) {
         assert.equal(await page.locator(`meta[name="${key}"], meta[property="${key}"]`).getAttribute('content'),
           'Spend less time on repetitive legal review.');
@@ -80,7 +80,7 @@ const path = require('node:path');
       assert.equal(await page.locator('#comparison-title').innerText(), 'More than a prompt. A workflow your team can rely on.');
       assert.equal(await page.locator('.comparison .section-intro > p').first().innerText(), 'ChatGPT can help an individual review one document. A custom workflow makes that assistance a repeatable team process.');
       assert.equal(await page.locator('.comparison-distinction').innerText(), 'ChatGPT answers a prompt. Your custom workflow applies your rules, produces a defined output, connects to your tools and routes exceptions to the right person.');
-      assert.equal(await page.locator('.model-choice').innerText(), 'First Law is not claiming to own a better model. The implementation may use OpenAI/ChatGPT or another approved hosted, private-cloud or local/self-hosted model, chosen with your team. The value is the controlled operating workflow around the model.');
+      assert.equal(await page.locator('.model-choice').innerText(), 'We are not claiming to own a better model. The implementation may use OpenAI/ChatGPT or another approved hosted, private-cloud or local/self-hosted model, chosen with your team. The value is the controlled operating workflow around the model.');
       assert.equal(await page.locator('.comparison-fit').innerText(), 'When ChatGPT may be enough. If document review is occasional and you do not need consistency, integrations or auditability, ordinary ChatGPT may be enough. Custom automation is valuable when work repeats, several people perform it, company-specific rules matter, documents are sensitive, results must enter another system, or your organisation needs a review trail and clear responsibility.');
       assert.deepEqual(await page.locator('.comparison-table th').allTextContents(), ['One-off chat with ChatGPT', 'Your custom workflow']);
       assert.deepEqual(await page.locator('.comparison-table td').allTextContents(), [

@@ -4,6 +4,12 @@ Editorial Signal identity; custom automation around each client’s existing leg
 
 The header invites visitors to **discuss your workflow**; the hero, post-sequence midpoint and final section invite them to **request a 20-minute workflow call**. All use `mailto:robotics@firstlaw.io`, with an encoded subject. The comparison adds a nearby text CTA, **discuss whether a custom workflow fits**, using the same email address and the “Discuss your workflow” subject. These are email requests, not a booking system. The hero and final section explain that email arranges the conversation; the final section asks visitors not to send sensitive material.
 
+## Owner naming correction
+
+The homepage title suffix is **First Law of Robotics**. Model honesty uses accountable company voice: “We are not claiming to own a better model.” Full-name brand, accessible labels, site metadata and footer are preserved. Source checks reject standalone `First Law` unless immediately followed by `of Robotics` across decoded public copy, titles, metadata, accessible labels and links. Mutation checks confirmed shorthand rejection and full-name acceptance. The explicit end-of-pilot result, no-em-dash and no-sell-terms guards remain unchanged.
+
+Validation: source checks and full Chrome suite passed at 360/768/1440px, including HTML, assets/fonts, anchors/mailto, overflow, axe AA, keyboard focus, reduced motion, console/network, mobile 404, no-JS and blocked-font fallback. Heights: 5,837 / 3,912 / 3,586px. Local artifacts: `/tmp/firstlaw-validation/after/`. No deployment.
+
 ## Source
 
 - `index.html`, `styles.css`: semantic, responsive marketing page; no runtime JavaScript or dependencies.
@@ -125,7 +131,7 @@ Exact hero:
 
 Exact flagship introduction:
 - Problem: “Recurring contract review consumes skilled time: your team repeatedly extracts terms, compares them with the same playbook and chases approvals.”
-- Benefit: “Your custom AI workflow structures the repeatable first pass. Reviewers get source-linked findings and focus on exceptions requiring judgment. Your pilot includes:”
+- Benefit: “At the end of the pilot, your team has a working custom AI workflow for the repeatable first pass. It produces source-linked findings and routes exceptions to reviewers for judgment. You receive:”
 
 Concrete integrations, source-linked review summaries, exception routing, acceptance tests and staff handover remain. The platform/advice-only distinction is now in the custom-workflow deliverable. Scope / Pilot / Approve, conditional hosted/private-cloud/local-self-hosted model choice, source links and human approval remain. No guaranteed savings, accuracy percentages, turnaround promises or client results were added.
 
