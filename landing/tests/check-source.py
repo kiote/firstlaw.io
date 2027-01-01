@@ -7,6 +7,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = json.loads((ROOT / 'tests/copy.json').read_text())
+OFFERING = json.loads((ROOT / 'tests/offering.json').read_text())
 
 class Page(HTMLParser):
     def __init__(self):
@@ -50,7 +51,7 @@ def check_wording(public_copy):
     assert not re.search(r'\bFirst\s+Law\b(?!\s+of\s+Robotics\b)', public_copy, re.I), 'Use full company name First Law of Robotics'
     assert not re.search(r'\b(?:sell|selling|sells|sold)\b', public_copy, re.I), 'Prohibited wording; use offer or offering'
 
-for filename in ('index.html', '404.html'):
+for filename in ('index.html', 'offering/index.html', '404.html'):
     source = (ROOT / filename).read_text()
     page = Page()
     page.feed(source)
@@ -68,7 +69,14 @@ for filename in ('index.html', '404.html'):
         elif not url.path and url.fragment:
             assert unquote(url.fragment) in page.ids, ref
         else:
-            assert (ROOT / unquote(url.path).lstrip('/')).exists(), f'Missing reference: {filename}: {ref}'
+            target = (ROOT if url.path.startswith('/') else (ROOT / filename).parent) / unquote(url.path).lstrip('/')
+            if target.is_dir():
+                target = target / 'index.html'
+            assert target.is_file(), f'Missing reference: {filename}: {ref}'
+            if url.fragment:
+                linked = Page()
+                linked.feed(target.read_text())
+                assert unquote(url.fragment) in linked.ids, f'Missing linked anchor: {ref}'
     if filename == 'index.html':
         # Join text nodes without inserting spaces inside inline headline/brand text.
         visible = re.sub(r'\s+', ' ', ''.join(page.text)).strip()
@@ -103,6 +111,34 @@ for filename in ('index.html', '404.html'):
         assert (ROOT / 'assets/og-image.png').is_file()
         first_person = re.findall(r"\b(?:we(?:[’'](?:ll|re|ve|d))?|us|our|ours|ourselves|i|me|my|mine|myself)\b", visible, re.I)
         print(f'PASS pain-first hero, six symptoms, two entry paths, five discovery outputs, pilot result, qualification and deployment; {len(first_person)} first-person tokens (accountable voice and CTAs)')
+    elif filename == 'offering/index.html':
+        visible = re.sub(r'\s+', ' ', ''.join(page.text)).strip()
+        assert ''.join(page.title) == OFFERING['title']
+        for key in ('og:title', 'twitter:title'):
+            assert page.meta[key] == OFFERING['socialTitle']
+        for key in ('description', 'og:description', 'twitter:description'):
+            assert page.meta[key] == OFFERING['description']
+        assert page.meta['og:url'] == 'https://firstlaw.io/offering/'
+        assert '<link rel="canonical" href="https://firstlaw.io/offering/">' in source
+        for phrase in OFFERING['copy'].values():
+            assert phrase in visible, f'Missing offering copy: {phrase}'
+        for selector, phrases in OFFERING['required'].items():
+            section = re.search(r'<section id="' + selector[1:] + r'".*?</section>', source, re.S)[0]
+            parsed = Page()
+            parsed.feed(section)
+            text = re.sub(r'\s+', ' ', ''.join(parsed.text))
+            for phrase in phrases:
+                # The input requirement is explained in the introduction, not repeated in discovery.
+                assert phrase in (visible if phrase == 'not a specification' else text), f'{selector}: {phrase}'
+        assert re.findall(r'<section[^>]*\bid="([^"]+)"', source) == OFFERING['sections'][1:]
+        assert source.count('<section ') == 6
+        main = source.split('<main id="main">')[1].split('</main>')[0]
+        assert not re.search(r'\bFirst\s+Law', main, re.I)
+        assert not re.search(r'<(?:script|form|iframe)\b', source)
+        assert '<table' not in source and 'class="card' not in source
+        assert source.count(EXPECTED['href']) == 2
+        assert 'href="/"' in source
+        print('PASS offering decision package, pilot components/result, production scope, model honesty and boundaries')
     else:
         assert page.meta['robots'] == 'noindex'
     print(f'PASS source: {filename}, references, IDs, H1, mailto, metadata and naming/wording rules')
@@ -112,7 +148,13 @@ for ref in re.findall(r'url\(["\']?([^"\')]+)', (ROOT / 'styles.css').read_text(
 check_wording((ROOT / 'assets/favicon.svg').read_text())
 print('PASS CSS references and favicon wording')
 
-html = (ROOT / 'index.html').read_text().lower()
+assert 'href="/offering/"' in (ROOT / 'index.html').read_text(), 'Homepage offering navigation'
+assert 'href="/offering/"' in (ROOT / '404.html').read_text(), '404 offering navigation'
+from xml.etree import ElementTree
+sitemap = ElementTree.parse(ROOT / 'sitemap.xml')
+assert [n.text for n in sitemap.findall('.//{*}loc')] == ['https://firstlaw.io/', 'https://firstlaw.io/offering/']
+print('PASS internal navigation and sitemap')
+html = ' '.join((ROOT / filename).read_text().lower() for filename in ('index.html', 'offering/index.html', '404.html'))
 anti_slop = ('revolutionise', 'cutting-edge', 'seamless', 'unlock', 'transform your business')
 trigger_count = sum(phrase in html for phrase in anti_slop)
 assert trigger_count == 0, 'Anti-slop copy trigger'

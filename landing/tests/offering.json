@@ -1,0 +1,25 @@
+{
+  "sections": ["offering-intro", "discovery", "pilot", "production", "boundaries", "contact"],
+  "title": "What you receive | First Law of Robotics",
+  "socialTitle": "Know exactly what your team receives.",
+  "description": "A discovery decision package, a testable AI pilot for one recurring task, and separately scoped production rollout. See the outputs, human controls and boundaries.",
+  "copy": {
+    "h1": "Know exactly what your team receives.",
+    "#discovery-title": "A decision package, not general AI advice.",
+    "#pilot-title": "One recurring task. A testable working tool.",
+    "#pilot .section-intro": "A 21-day pilot from agreed scope, for one task, one document family and a defined reviewer group within one business unit. It is not automatically a production-hardened system.",
+    ".pilot-result": "At the end of the pilot, your team has a working tool for one recurring legal or compliance task. Documents enter through an agreed channel, the repeatable first pass is prepared automatically, findings link back to source text, and exceptions go to the right reviewer.",
+    "#production .section-intro": "After evaluation, we agree whether to proceed and what production needs. The following may be added; they are not included automatically in the 21-day pilot.",
+    ".deployment-choice": "Depending on workflow and data requirements, we can use approved hosted model APIs, private-cloud endpoints or local/self-hosted models. We select the model and deployment with you based on confidentiality, capability, latency, cost and infrastructure constraints. This may include OpenAI/ChatGPT or another approved model."
+  },
+  "required": {
+    "#discovery": ["not a specification", "current process map", "repeated steps, handoffs and delays", "Two or three automation candidates where the evidence supports them", "recommended first workflow", "what remains human", "Data, confidentiality and integration requirements", "build or do-not-build recommendation", "scope, acceptance criteria, timetable and price"],
+    "#pilot": ["upload page, dedicated email, SharePoint folder, API or document-system connection", "Identify the document and parties", "extract agreed fields and dates", "check selected clauses against your playbook", "identify missing information", "flag exceptions and uncertainty", "link findings to source text", "structured review summary", "extracted terms, playbook results, source-linked findings, an exception list, questions requiring judgment and document status", "which exceptions go to which reviewer", "when uncertainty requires escalation", "who approves the result", "One or two agreed integrations where practical", "test documents and acceptance tests", "known limitations, retention and deletion rules, operating instructions and staff handover", "production recommendation", "What is included in the pilot"],
+    "#production": ["SSO and permissions", "security review", "Production integrations, monitoring and support, backup and recovery", "service levels", "Expanded test coverage, change management"],
+    "#boundaries": ["We are not claiming to own a better model", "What is not implied", "No autonomous legal decisions", "No guaranteed accuracy or savings", "No universal offline promise", "No assumption that every pain should be automated"],
+    "#contact": ["Tell us what is slowing your team down", "Email to start a conversation. No booking system.", "Please don’t email contracts or sensitive personal data"]
+  },
+  "flow": ["Input →", "First pass →", "Review summary →", "Human decision"],
+  "includedCount": 7,
+  "boundaryCount": 4
+}

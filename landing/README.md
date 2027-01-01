@@ -1,6 +1,6 @@
 # First Law of Robotics — static landing page
 
-Editorial Signal identity; custom automation around each client’s existing legal/compliance process. Current compact homepage: pain-first hero → symptom recognition → diagnostic entry offering → working pilot result → compact ChatGPT/deployment distinction → final email CTA. Six sections; contract intake and review is an example, not a prerequisite. No platform, client, performance or autonomous-advice claims. No prices published.
+Editorial Signal identity; custom automation around each client’s existing legal/compliance process. Current compact homepage: pain-first hero → symptom recognition → diagnostic entry offering → working pilot result → compact ChatGPT/deployment distinction → final email CTA. Six sections; contract intake and review is an example, not a prerequisite. A secondary discovery link leads to the detailed `/offering/` page, with discovery, pilot and separately scoped production outputs. No platform, client, performance or autonomous-advice claims. No prices published; discovery defines the pilot price before implementation.
 
 The hero, discovery midpoint and final section invite visitors to **tell us what is slowing your team down**. The header uses **describe the delay**. All link honestly to `mailto:robotics@firstlaw.io?subject=What%20is%20slowing%20our%20team%20down`; there is no booking system or runtime JavaScript. The final section asks visitors not to send contracts or sensitive personal data.
 
@@ -8,12 +8,13 @@ The hero, discovery midpoint and final section invite visitors to **tell us what
 
 The homepage title suffix is **First Law of Robotics**. Model honesty uses accountable company voice: “We are not claiming to own a better model.” Full-name brand, accessible labels, site metadata and footer are preserved. Source checks reject standalone `First Law` unless immediately followed by `of Robotics` across decoded public copy, titles, metadata, accessible labels and links. Mutation checks confirmed shorthand rejection and full-name acceptance. The explicit end-of-pilot result, no-em-dash and no-sell-terms guards remain unchanged.
 
-Current validation: source checks and full Chrome suite passed at 360/768/1440px, including HTML, assets/fonts, anchors/mailto, overflow, axe AA, keyboard focus, reduced motion, console/network, mobile 404, no-JS and blocked-font fallback. Heights: 5,373 / 3,588 / 3,343px. Local artifacts: `/tmp/firstlaw-validation/pain-after/`. No push or deployment. Earlier revision notes below are historical.
+Current validation: source checks and full Chrome suite passed for home and `/offering/` at 360/768/1440px, including HTML, assets/fonts, internal links/mailto, overflow, axe AA, keyboard focus, reduced motion, console/network, mobile 404, no-JS and blocked-font fallback. Homepage heights: 5,348 / 3,588 / 3,343px, with zero growth. Offering heights: 7,935 / 5,254 / 4,643px. Local artifacts: `/tmp/firstlaw-validation/offering-after/`. No push or deployment. Detailed measurements are in the offering revision below; earlier revision notes are historical.
 
 ## Source
 
 - `index.html`, `styles.css`: semantic, responsive marketing page; no runtime JavaScript or dependencies.
-- `404.html`: branded error document, `noindex`; absolute asset URLs work on nested missing paths.
+- `offering/index.html`: detailed editorial offering at `/offering/`; root-relative shared assets, canonical/OG/Twitter metadata, three stage anchors, explicit outputs and boundaries.
+- `404.html`: branded error document, `noindex`; absolute asset URLs work on nested missing paths; links to home and `/offering/`.
 - `assets/`: supplied identity references and display font; generated SVG/PNG favicon, Apple touch icon and 1200×630 Open Graph image. The HTML/CSS wordmark reproduces the supplied mark without SVG font-substitution problems.
 - `robots.txt`, `sitemap.xml`: production indexing files.
 - `tests/`: local-only validation and asset-generation scripts.
@@ -35,7 +36,7 @@ NODE_PATH=/tmp/firstlaw-validation/node_modules node landing/tests/validate.cjs
 
 Browser tests use installed Google Chrome (`channel: chrome`). Set `BASE_URL` to the temporary server URL if using a port other than 4173. Screenshots and `metrics.json` go to `/tmp/firstlaw-validation/after/` by default; override `SCREENSHOT_DIR` if needed. Tools are development-only and never required by visitors. Python’s preview server does not automatically use the custom 404; inspect `/404.html` directly.
 
-Tests cover HTML validation, local source/asset references, unique IDs, anchors, mailto targets and CTA labels, SEO metadata, loaded font, no horizontal overflow at 360/768/1440px, axe WCAG 2.1 AA, console/network errors, skip link, keyboard focus, reduced motion, mobile 404, no-JS navigation, and font fallback. Shared `tests/copy.json` asserts the exact pain-first hero, six symptoms, no-need-to-know message, two entry paths, five discovery outputs, explicit end result, contract review as an example, honest ChatGPT qualification and conditional deployment selection. Six main sections and zero page-height growth against the immediately preceding commit are required in all three modes. Header/hero CTAs must be wholly above a real 640px fold, with a repeated CTA after discovery. Naming and prohibited-wording guards cover decoded body text, metadata, labels and email subjects, with mutation self-tests. Accountable “we” and the requested “tell us” CTA replace the obsolete first-person cap. No-JS and blocked-font checks run at all three widths; fallback also receives an axe AA audit. Automated accessibility checks are not certification. Full-page, hero, no-JS, fallback and mobile 404 screenshots were visually reviewed.
+Tests cover HTML validation for home/offering/404, local source/asset references, unique IDs, anchors, mailto targets and CTA labels, SEO metadata, loaded font, no horizontal overflow at 360/768/1440px, axe WCAG 2.1 AA, console/network errors, skip link, keyboard focus, reduced motion, mobile 404, no-JS navigation, and font fallback. Shared `tests/copy.json` preserves the compact pain-first narrative. `tests/offering.json` asserts the exact central pilot result, three-stage outputs, workflow flow, seven included checklist items, four boundaries and model honesty. Source checks include sitemap and cross-page references. Browser tests request every internal link and verify linked anchors, then exercise home → offering → home in all three modes at all widths. Six main sections and zero homepage height growth against the preceding compact homepage are required in all modes; the detailed offering has no artificial height cap. Header/hero CTAs must remain wholly above a real 640px fold. Naming and prohibited-wording guards cover decoded body text, metadata, labels and email subjects, with mutation self-tests. Accountable “we” and the requested “tell us” CTA replace the obsolete first-person cap. No-JS and blocked-font checks run at all widths; normal and fallback receive axe AA audits. Axe cannot inject its audit frame in a no-JS context, so no-JS is checked through HTML validation, keyboard navigation, layout and link tests instead. Automated accessibility checks are not certification. Full-page, hero, no-JS, fallback, discovery-link and mobile 404 screenshots were visually reviewed.
 
 ### Owner-feedback revision measurements
 
@@ -189,7 +190,7 @@ Validation passed: dependency-free source/reference checks; exact comparison hea
 
 Home/hero, comparison, no-JS, blocked-font and 404 screenshots visually inspected. No production clipping, overlap or overflow found. Local artifacts: `/tmp/firstlaw-validation/chat-before/` and `/tmp/firstlaw-validation/chat-after/`. Anti-slop self-assessment: **0/10 triggered design tells; 0 compositional tells** using the checklist below, not independent certification. Automated prohibited-copy triggers: **0/5**. First-person tokens: **0**. Production em dashes: **0**. No push or deployment.
 
-## Pain-first revision (current)
+## Pain-first revision (homepage baseline)
 
 Six exact main sections, with the quiet branded header and footer outside `main`:
 1. Hero (no section ID)
@@ -229,7 +230,7 @@ Heading: “Does this sound familiar?” A ruled list, two columns above mobile,
 
 **Your discovery result:** Current process map; Recommended first candidate; What remains human; Feasibility and data-risk assessment; Defined pilot scope and acceptance criteria.
 
-Midpoint invitation: “Describe where work waits or repeats. No workflow brief needed.”
+Baseline midpoint invitation: “Describe where work waits or repeats. No workflow brief needed.” The current offering revision replaces this small helper line with the secondary detail link; the adjacent pain-first email CTA is unchanged.
 
 ### Exact pilot result and example
 
@@ -259,21 +260,59 @@ Passed: dependency-free source/reference/copy/metadata checks; five wording-guar
 
 Local artifacts: `/tmp/firstlaw-validation/pain-before/` and `/tmp/firstlaw-validation/pain-after/`; logs in the parent directory. Anti-slop self-assessment: **0/10 triggered design tells; 0 compositional tells**. Automated prohibited-copy triggers: **0/5**. No push or deployment.
 
+## Detailed offering revision (current)
+
+### Exact page structure
+
+Header: supplied wordmark linked to `/`, quiet desktop Home / Inside the pilot navigation, and the existing email pain CTA. Six semantic main sections:
+
+1. **Offering introduction**: “Know exactly what your team receives.” Bring a pain, not a specification; three anchor links to the stages.
+2. **`#discovery` / Workflow Discovery**: “A decision package, not general AI advice.” Five ruled ledger rows: Map the work / Compare candidates / Keep judgment human / Check feasibility / Decide and scope. Includes the process map, delays, evidence-supported two or three candidates, first recommendation, human work, requirements, build or do-not-build recommendation and pilot scope, acceptance criteria, timetable and price.
+3. **`#pilot` / Working AI Pilot**: “One recurring task. A testable working tool.” Explicit one-task, one-document-family, defined-reviewer-group scope and not-production-hardened qualification. Exact requested central result; Input → First pass → Review summary → Human decision flow; six ledger rows: Document intake / Automated first pass / Reviewer output / Human handoff / Connections / Testing and handover. Seven-item included checklist; acceptance, limitations, retention/deletion, instructions, handover, evaluation and production recommendation.
+4. **`#production` / Production Rollout**: “A separate scope for operational use.” Three ledger rows: Access and security / Reliable operation / Broader adoption. SSO/permissions, security review, production integrations, monitoring/support, backup/recovery, service levels, tests and change management are conditional additions, not automatically included in the 21-day pilot.
+5. **`#boundaries` / Models and controls**: “Choose the model. Keep the boundaries.” Hosted APIs, private-cloud and local/self-hosted choices; accountable model honesty; data rules; four “What is not implied” boundaries; retained service exclusions.
+6. **`#contact` / Final email invitation**: “What is slowing your team down?” Exact “Tell us what is slowing your team down” mailto CTA, explicit no-booking note, safe first-message guidance and return-to-overview link.
+
+Footer: full company name, email and back-to-top link. Shared Editorial Signal CSS supplies palette, typography, layout, focus and responsive behaviour. New rules are scoped to the offering reading sequence, ledger and lists. No feature-card grid, JavaScript, form, model superiority, invented evidence or guaranteed metrics.
+
+### Homepage and 404 navigation
+
+`#discovery .midpoint-action .offering-link` is the secondary text link **“See exactly what you receive”**. It replaces the small helper sentence below the discovery-result list. At 768/1440 it sits to the left of the unchanged primary email CTA; at 360 it sits immediately above that CTA. The hero, primary CTA, six-section structure and desktop homepage navigation are unchanged. The mobile page is 25px shorter; tablet/desktop heights are identical. The 404 adds the same detail link beneath its home button. Sitemap now contains `/` and `/offering/`.
+
+### Measurements and checks
+
+Installed Google Chrome via Playwright, device scale 1, 800px viewport height, font ready; document scroll height in CSS pixels. Homepage CTA also checked at a real 640px viewport height in normal/no-JS/fallback modes.
+
+| Width | Home normal / no-JS | Home fallback | Offering normal / no-JS | Offering fallback | Home hero CTA bottom |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 360px | 5,348px | 5,339px | 7,935px | 7,765px | 606.94px |
+| 768px | 3,588px | 3,579px | 5,254px | 5,216px | 521.39px |
+| 1440px | 3,343px | 3,333px | 4,643px | 4,605px | 537.52px |
+
+Passed `python3 landing/tests/check-source.py` and the complete `validate.cjs` suite: HTML for all three documents; exact home/offering copy and SEO; tangible outputs, scope/boundaries, flow/checklists; sitemap/source links; normal/no-JS/font-fallback navigation at all widths; assets/font, overflow, mailto, keyboard skip/focus, reduced motion and console/network; normal/fallback axe WCAG 2.1 AA; mobile 404 and internal links. Homepage zero-growth and above-fold guards are retained against the preceding compact homepage. No-JS cannot run axe's injected frame; see the test explanation above.
+
+Screenshots inspected: offering normal/no-JS/fallback at all three widths, close mobile reading strips, homepage discovery link at all widths, unchanged hero and mobile 404. A mobile-only introduction line-break adjustment removed a stranded word. No clipping, overlap or new decorative filler found. Artifacts: `/tmp/firstlaw-validation/offering-after/`; browser log: `/tmp/firstlaw-validation/offering.log`.
+
+The 11-file release allowlist was also packaged outside the repository at `/tmp/firstlaw-release.SECwqI`, checked for exact contents, and validated through the complete browser suite on local port 4174. Release screenshots/logs: `/tmp/firstlaw-validation/offering-release/` and `/tmp/firstlaw-validation/offering-release.log`. This was local preview only, not a deployment.
+
+Anti-slop self-assessment: **0/10 triggered design tells; 0 compositional tells** using the checklist below, not independent certification. Automated prohibited-copy triggers: **0/5** across home/offering/404. Production public copy: zero em dashes, prohibited offer-wording terms or brand shorthand. Accessibility automation is not certification. Committed locally on `main`; no push or deployment.
+
 ## Package — no deployment performed
 
 Make a clean, explicit allowlist package **outside this repository**:
 
 ```sh
 OUT="$(mktemp -d /tmp/firstlaw-release.XXXXXX)"
-mkdir "$OUT/assets"
+mkdir "$OUT/assets" "$OUT/offering"
 cp landing/index.html landing/404.html landing/styles.css landing/robots.txt landing/sitemap.xml "$OUT/"
+cp landing/offering/index.html "$OUT/offering/"
 for f in lmsansdemicond10-regular.otf favicon.svg favicon-32.png apple-touch-icon.png og-image.png; do
   cp "landing/assets/$f" "$OUT/assets/"
 done
 printf 'Release directory: %s\n' "$OUT"
 ```
 
-Serve this output at the domain root `https://firstlaw.io/`; metadata and the 404 assume root hosting. Do not copy the entire `landing/` tree. No bundler or build step is needed.
+Serve this output at the domain root `https://firstlaw.io/`; metadata, navigation and the 404 assume root hosting. Preserve `offering/index.html` as a directory index so `/offering/` is a real page, not an SPA fallback. The release contains exactly 11 files: five root files, `offering/index.html` and five asset files. Do not copy the entire `landing/` tree. No bundler or build step is needed. Before any approved upload, preview the allowlist package with `python3 -m http.server 4174 --bind 127.0.0.1 --directory "$OUT"`, then rerun browser validation with `BASE_URL=http://127.0.0.1:4174/` and a separate `SCREENSHOT_DIR`.
 
 ### Later deployment checklist (requires separate approval)
 
@@ -291,7 +330,7 @@ Serve this output at the domain root `https://firstlaw.io/`; metadata and the 40
 
    Preserve existing TLS/domain configuration; validate server configuration before reload. Explicit `/404.html` returns the error document only as an internal error redirect in this example.
 5. Serve `.otf` as `font/otf`, SVG as `image/svg+xml`, PNG as `image/png`. Use short/revalidation caching for HTML and non-fingerprinted assets; avoid immutable caching. No analytics, cookies, remote fonts or third-party scripts are used. If adding CSP, this site fits `default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'none'`.
-6. Externally verify HTTPS, homepage/assets, OG image, email links, mobile layout, and a nested nonexistent URL returning **HTTP 404** with the branded document. Check that `/brief/`, `/reference/` and `/tests/` are absent.
+6. Externally verify HTTPS, homepage, `/offering/` returning **HTTP 200**, shared assets/font, OG image, sitemap containing both canonical URLs, email links, home → offering → home navigation, mobile layout, and a nested nonexistent URL returning **HTTP 404** with the branded document. Check that `/brief/`, `/reference/`, `/tests/` and both READMEs are absent.
 7. Roll back by restoring the previous directory/symlink and serving configuration, validate and reload, then recheck externally. Do not remove the backup until accepted.
 
 ## Anti-slop audit — self-assessment
@@ -311,4 +350,4 @@ Serve this output at the domain root `https://firstlaw.io/`; metadata and the 40
 | Generic identity replacing supplied typography/palette | No |
 | Decorative/repetitive filler obscuring the offer or CTA | No |
 
-Ruled symptom and discovery lists plus compact pilot rows preserve the editorial layout without generic cards. Rust is reserved for signals, with darker rust text for AA contrast. Remaining trade-off: 5,373px on mobile is still an explanation-led service page; genuine pilot evidence can be added only when available, ideally replacing copy rather than extending it.
+Ruled symptom and discovery lists plus compact pilot rows preserve the editorial layout without generic cards. Rust is reserved for signals, with darker rust text for AA contrast. Remaining trade-off: the homepage is 5,348px on mobile, while the intentionally detailed offering is 7,935px. Visitors opt into that detail via a secondary link. Genuine pilot evidence can be added only when available, ideally replacing copy rather than extending it.
