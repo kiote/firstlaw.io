@@ -1,8 +1,8 @@
 # First Law of Robotics — static landing page
 
-Editorial Signal identity; custom automation around each client’s existing legal/compliance process. Compact homepage: quiet header → hero → custom contract-review offer → Show / Build / Approve → accountability → final email CTA. No platform, client, performance or autonomous-advice claims. No prices published.
+Editorial Signal identity; custom automation around each client’s existing legal/compliance process. Compact homepage: quiet header → client-outcome hero → custom contract-review deliverables → Scope / Pilot / Approve → client controls → final email CTA. No platform, client, performance or autonomous-advice claims. No prices published.
 
-The header invites visitors to **tell us about a workflow**; the hero, post-sequence midpoint and final section invite them to **request a 20-minute workflow call**. All use `mailto:robotics@firstlaw.io`, with an encoded subject. These are email requests, not a booking system. The hero and final section explain that email arranges the conversation; the final section asks visitors not to send sensitive material.
+The header invites visitors to **discuss your workflow**; the hero, post-sequence midpoint and final section invite them to **request a 20-minute workflow call**. All use `mailto:robotics@firstlaw.io`, with an encoded subject. These are email requests, not a booking system. The hero and final section explain that email arranges the conversation; the final section asks visitors not to send sensitive material.
 
 ## Source
 
@@ -29,7 +29,7 @@ NODE_PATH=/tmp/firstlaw-validation/node_modules node landing/tests/validate.cjs
 
 Browser tests use installed Google Chrome (`channel: chrome`). Set `BASE_URL` to the temporary server URL if using a port other than 4173. Screenshots and `metrics.json` go to `/tmp/firstlaw-validation/after/` by default; override `SCREENSHOT_DIR` if needed. Tools are development-only and never required by visitors. Python’s preview server does not automatically use the custom 404; inspect `/404.html` directly.
 
-Tests cover HTML validation, local source/asset references, unique IDs, anchors, mailto targets and CTA labels, SEO metadata, loaded font, no horizontal overflow at 360/768/1440px, axe WCAG 2.1 AA, console/network errors, skip link, keyboard focus, reduced motion, mobile 404, no-JS navigation, and font fallback. They also assert the compact five-section main, a 35–45% height reduction from the measured baseline, hero CTA visibility within a 640px fold and a repeated CTA at a logical midpoint. Automated accessibility checks are not a full accessibility certification. Full-page and hero screenshots at all three widths were visually reviewed.
+Tests cover HTML validation, local source/asset references, unique IDs, anchors, mailto targets and CTA labels, SEO metadata, loaded font, no horizontal overflow at 360/768/1440px, axe WCAG 2.1 AA, console/network errors, skip link, keyboard focus, reduced motion, mobile 404, no-JS navigation, and font fallback. They also assert the compact five-section main, strictly under 5% page-height growth from the immediately preceding revision, exact outcome-led hero copy, concrete deliverables and client journey, conditional deployment choice, a maximum of three first-person tokens in source-body/rendered copy, hero/header CTA visibility within a 640px fold and a repeated CTA at a logical midpoint. No-JS and blocked-font fallback tests run at all three widths; fallback also receives an axe AA audit. Automated accessibility checks are not a full accessibility certification. Full-page and hero screenshots at all three widths were visually reviewed.
 
 ### Owner-feedback revision measurements
 
@@ -80,6 +80,37 @@ Measured immediately before and after this revision in Chrome, at 800px viewport
 | 1440px | 3,133px | 3,240px | 3.42% | 537.52px |
 
 Five sections retained. Desktop/tablet control-ledger row padding reduced from 20px to 12px; mobile typography and spacing unchanged. Source and browser tests require explicit custom AI, hosted and local/self-hosted messaging, conditional deployment selection and approval/source boundaries. Growth tests now compare against the immediately preceding source, strictly under 5%. All source, HTML, browser and axe checks pass. Full-page and hero screenshots at all three widths plus the mobile 404 visually inspected: no overlap, clipping, overflow or new decorative filler. Anti-slop self-assessment: **0/10 triggered tells; 0 compositional tells** (not an independent certification). Local artifacts: `/tmp/firstlaw-validation/ai-before/` and `/tmp/firstlaw-validation/ai-after/`. No push or deployment performed.
+
+### Client-outcome revision (current)
+
+The earlier measurement tables above are historical. This revision leaves `styles.css` and the five-section architecture unchanged. SEO/OG/Twitter now lead with review-ready work and client control; the 404 header uses the same problem-led email CTA.
+
+Exact hero copy:
+- Descriptor: “Custom AI automation for legal and compliance teams.”
+- Headline: “Get repetitive legal work review-ready—without giving up control.”
+- Support: “In 21 days of agreed scope, your team gets a custom AI workflow that works with your documents, playbook, reviewers and existing tools.”
+- Outcomes: “Structured intake · Consistent playbook checks · Source-linked findings · Human approval.”
+
+Exact flagship deliverables:
+- **Custom workflow & integrations** — “Structured intake and playbook checks for your documents, with one or two agreed integrations into your existing tools.”
+- **Review summary & exception routing** — “A source-linked review summary to check each finding, with uncertainty and material exceptions routed to a named reviewer.”
+- **Acceptance tests & staff handover** — “Agreed acceptance tests to assess the workflow before use, plus a staff handover for operating it and reviewing outputs.”
+
+Client journey: **Get a scoped plan → Try your custom workflow → Approve & take ownership**. Removed the five-working-day scoping label to avoid a speed claim outside the scoped 21-day pilot. Controls: **Check every finding / Keep reviewers in charge / Choose your model & deployment / Set your data boundaries**.
+
+Exact model-choice copy: “Use approved hosted model APIs, private-cloud endpoints, or local/self-hosted models, selected with your team based on confidentiality, capability, latency, cost and infrastructure constraints.” This is requirement-based selection, not a universal local/offline promise. Human review and the no-autonomous-legal-decision boundary remain explicit.
+
+| Width | Before height | After height | Change | First-person before → after | Hero CTA bottom |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 360px | 4,929px | 5,049px | +2.43% | 14 → 1 | 603.03px |
+| 768px | 3,417px | 3,363px | −1.58% | 14 → 1 | 543.95px |
+| 1440px | 3,240px | 3,212px | −0.86% | 15 → 1 | 507.83px |
+
+Chrome, device scale 1, 800px height, font ready; CTAs additionally checked at a real 640px viewport height. First-person count uses rendered `body.innerText` and whole-word we/us/our/ours/ourselves/I/me/my/mine/myself (including contractions); hidden mobile navigation is excluded. The source-body count, including desktop navigation, is 15 → 1. The sole remaining instance is accountable: “We build and test against your agreed controls.” The threshold is three, not zero.
+
+Validation passed: dependency-free source checks; HTML validation for home/404; Chrome at 360/768/1440; SEO/OG/Twitter, copy, deliverables, journey, five sections and height guard; assets/font, anchors/mailto, overflow, console/network; axe WCAG 2.1 AA, keyboard skip/focus and reduced motion; mobile 404; no-JS navigation/email/CTA and blocked-font overflow/CTA/axe at every width. Home/hero, no-JS, fallback and 404 screenshots visually inspected. Automated accessibility is not certification. Local artifacts: `/tmp/firstlaw-validation/outcome-before/` and `/tmp/firstlaw-validation/outcome-after/`.
+
+Anti-slop self-assessment: **0/10 triggered tells (lower is better); 0 compositional tells** using the checklist below, not an independent score. No invented savings, accuracy, client results or unsupported speed claims. No push or deployment.
 
 ## Package — no deployment performed
 
@@ -133,4 +164,4 @@ Serve this output at the domain root `https://firstlaw.io/`; metadata and the 40
 | Generic identity replacing supplied typography/palette | No |
 | Decorative/repetitive filler obscuring the offer or CTA | No |
 
-Workflow rows, commercial sequence and control ledger preserve the editorial layout. Rust is reserved for signals, with darker rust text for AA contrast. Remaining trade-off: 4,929px on mobile is still an explanation-led service page; genuine pilot evidence can be added only when available, ideally replacing copy rather than extending it.
+Workflow rows, commercial sequence and control ledger preserve the editorial layout. Rust is reserved for signals, with darker rust text for AA contrast. Remaining trade-off: 5,049px on mobile is still an explanation-led service page; genuine pilot evidence can be added only when available, ideally replacing copy rather than extending it.

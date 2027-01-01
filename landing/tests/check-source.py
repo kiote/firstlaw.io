@@ -11,8 +11,17 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids, self.refs, self.meta = [], [], {}
         self.h1_count = 0
+        self.text, self.hidden_depth = [], 0
+    def handle_data(self, data):
+        if not self.hidden_depth:
+            self.text.append(data)
+    def handle_endtag(self, tag):
+        if tag in ('head', 'script', 'style'):
+            self.hidden_depth -= 1
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag in ('head', 'script', 'style'):
+            self.hidden_depth += 1
         if 'id' in attrs:
             self.ids.append(attrs['id'])
         if tag == 'h1':
@@ -45,9 +54,14 @@ for filename in ('index.html', '404.html'):
             for phrase in ('hosted', 'local/self-hosted', 'human approval'):
                 assert phrase in page.meta[key].lower(), f'Deployment SEO: {key}: {phrase}'
         title = re.search(r'<title>(.*?)</title>', (ROOT / filename).read_text()).group(1).lower()
-        assert all(phrase in title for phrase in ('custom ai automation', 'hosted', 'local/self-hosted'))
+        assert 'get legal work review-ready with custom ai' in title
         for key in ('og:title', 'twitter:title'):
-            assert 'custom ai automation' in page.meta[key].lower()
+            assert page.meta[key] == 'Get repetitive legal work review-ready—without giving up control.'
+        visible = ' '.join(page.text)
+        first_person = re.findall(r"\b(?:we(?:[’'](?:ll|re|ve|d))?|us|our|ours|ourselves|i|me|my|mine|myself)\b", visible, re.I)
+        assert len(first_person) <= 3, f'Company-centred copy regression: {first_person}'
+        assert 'We build and test against your agreed controls.' in visible
+        print(f'PASS outcome narrative: {len(first_person)} first-person tokens (source body, including nav)')
         assert page.meta['og:url'] == 'https://firstlaw.io/'
         assert page.meta['og:image'] == 'https://firstlaw.io/assets/og-image.png'
         assert (ROOT / 'assets/og-image.png').is_file()
@@ -63,23 +77,31 @@ html = (ROOT / 'index.html').read_text().lower()
 for phrase in ('revolutionise', 'cutting-edge', 'seamless', 'unlock', 'transform your business', 'advokaadibüroo', 'info@firstlaw.io'):
     assert phrase not in html, f'Unsupported or prohibited copy: {phrase}'
 assert 'fictional clause' not in html
-for phrase in ('custom ai automation for the legal work', 'we design and build a secure workflow',
-               'your documents · your rules · your reviewers · your systems.',
+for phrase in ('get repetitive legal work <span>review-ready—without giving up control.',
+               'custom ai automation for legal and compliance teams.',
+               'in 21 days of agreed scope, your team gets a custom ai workflow that works with your documents, playbook, reviewers and existing tools.',
+               'structured intake · consistent playbook checks · source-linked findings · human approval.',
                'a custom implementation', 'not an off-the-shelf legal-ai platform or advice-only engagement',
-               'show us the process', 'we design &amp; build', 'your team approves',
+               'custom workflow &amp; integrations', 'source-linked review summary',
+               'exception routing', 'acceptance tests &amp; staff handover',
+               'get a scoped plan', 'try your custom workflow', 'approve &amp; take ownership',
                'one or two agreed integrations', 'named reviewers approve outputs'):
-    assert phrase in html, f'Missing custom implementation message: {phrase}'
-for phrase in ('depending on workflow and data requirements', 'approved hosted model apis',
+    assert phrase in html, f'Missing client outcome: {phrase}'
+for phrase in ('check every finding', 'keep reviewers in charge', 'choose your model &amp; deployment',
+               'set your data boundaries', 'approved hosted model apis',
                'private-cloud endpoints', 'local/self-hosted models',
-               'we select the model and deployment with you',
-               'confidentiality, capability, latency, cost and infrastructure constraints',
-               'source links let reviewers check', 'named human approval'):
-    assert phrase in html, f'Missing deployment or accountability message: {phrase}'
+               'selected with your team based on confidentiality, capability, latency, cost and infrastructure constraints',
+               'source links let you check', 'human approval'):
+    assert phrase in html, f'Missing deployment or accountability benefit: {phrase}'
+for phrase in ('we design', 'our approach', 'show us the process', 'we select the model'):
+    assert phrase not in html, f'Company-centred copy regression: {phrase}'
+assert not re.search(r'\b(?:savings|accuracy|faster|guaranteed|fully offline|100%)\b', html), 'Unsupported performance claim'
 assert 'fully offline' not in html and 'every workflow can run locally' not in html
 assert 'does not decide whether a contract is legally acceptable' in html
 assert html.count('request a 20-minute workflow call <span') == 3
-assert 'tell us about a workflow <span' in html
-assert 'email us to arrange' in html
+assert 'discuss your workflow <span' in html
+assert 'subject=discuss%20your%20workflow' in html
+assert 'email to arrange' in html
 assert html.count('<section ') == 5, 'Keep the homepage compact'
 for removed in ('review-note', 'qualification', 'other-workflows', 'asimov'):
     assert removed not in html, f'Removed long-form content: {removed}'
