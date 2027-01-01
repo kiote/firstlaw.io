@@ -41,7 +41,13 @@ for filename in ('index.html', '404.html'):
             assert file.exists(), f'Missing local reference: {filename}: {ref}'
     if filename == 'index.html':
         for key in ('description', 'og:description', 'twitter:description'):
-            assert 'custom automation' in page.meta[key].lower(), f'Custom automation SEO: {key}'
+            assert 'custom ai automation' in page.meta[key].lower(), f'Custom AI automation SEO: {key}'
+            for phrase in ('hosted', 'local/self-hosted', 'human approval'):
+                assert phrase in page.meta[key].lower(), f'Deployment SEO: {key}: {phrase}'
+        title = re.search(r'<title>(.*?)</title>', (ROOT / filename).read_text()).group(1).lower()
+        assert all(phrase in title for phrase in ('custom ai automation', 'hosted', 'local/self-hosted'))
+        for key in ('og:title', 'twitter:title'):
+            assert 'custom ai automation' in page.meta[key].lower()
         assert page.meta['og:url'] == 'https://firstlaw.io/'
         assert page.meta['og:image'] == 'https://firstlaw.io/assets/og-image.png'
         assert (ROOT / 'assets/og-image.png').is_file()
@@ -57,12 +63,19 @@ html = (ROOT / 'index.html').read_text().lower()
 for phrase in ('revolutionise', 'cutting-edge', 'seamless', 'unlock', 'transform your business', 'advokaadibüroo', 'info@firstlaw.io'):
     assert phrase not in html, f'Unsupported or prohibited copy: {phrase}'
 assert 'fictional clause' not in html
-for phrase in ('custom automation for the legal work', 'we design and build a secure workflow',
+for phrase in ('custom ai automation for the legal work', 'we design and build a secure workflow',
                'your documents · your rules · your reviewers · your systems.',
                'a custom implementation', 'not an off-the-shelf legal-ai platform or advice-only engagement',
                'show us the process', 'we design &amp; build', 'your team approves',
                'one or two agreed integrations', 'named reviewers approve outputs'):
     assert phrase in html, f'Missing custom implementation message: {phrase}'
+for phrase in ('depending on workflow and data requirements', 'approved hosted model apis',
+               'private-cloud endpoints', 'local/self-hosted models',
+               'we select the model and deployment with you',
+               'confidentiality, capability, latency, cost and infrastructure constraints',
+               'source links let reviewers check', 'named human approval'):
+    assert phrase in html, f'Missing deployment or accountability message: {phrase}'
+assert 'fully offline' not in html and 'every workflow can run locally' not in html
 assert 'does not decide whether a contract is legally acceptable' in html
 assert html.count('request a 20-minute workflow call <span') == 3
 assert 'tell us about a workflow <span' in html

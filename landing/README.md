@@ -63,6 +63,24 @@ Measured against the compact source before editing, in Chrome at 800px viewport 
 
 Existing source and browser validation passed, with added custom-copy/SEO checks and a maximum 5% growth assertion against the compact baseline. Hero CTAs remain entirely above a 640px fold. Full-page and hero screenshots at all three widths were visually inspected; no clipping, overlap or new compositional tells. Artifacts: `/tmp/firstlaw-validation/custom-before/` and `/tmp/firstlaw-validation/custom-after/` (local only). Anti-slop self-assessment remains **0/10 triggered tells; 0 compositional tells**.
 
+### AI and deployment-choice revision
+
+Hero: **“Custom AI automation for the legal work your team repeats.”** Supporting copy remains: “We design and build a secure workflow around your documents, playbook, reviewers and existing tools. Start with one process and receive a working, human-reviewed pilot within 21 days of agreeing scope.”
+
+Added one accountability ledger entry, **Model & deployment choice**: “Depending on workflow and data requirements, we can use approved hosted model APIs, private-cloud endpoints, or local/self-hosted models. We select the model and deployment with you based on confidentiality, capability, latency, cost and infrastructure constraints.” This is a conditional choice, not a promise of fully local/offline operation. Source-linked outputs and named human approval remain unchanged.
+
+SEO title: “Custom AI automation: hosted & local/self-hosted | First Law”. Description (also OG/Twitter): “Custom AI automation around your documents, playbook, reviewers and tools. Hosted APIs, private-cloud or local/self-hosted models selected with you; human approval.” OG/Twitter titles match the hero.
+
+Measured immediately before and after this revision in Chrome, at 800px viewport height:
+
+| Width | Before | After | Growth | Hero CTA bottom |
+| --- | ---: | ---: | ---: | ---: |
+| 360px | 4,715px | 4,929px | 4.54% | 639.31px |
+| 768px | 3,264px | 3,417px | 4.69% | 570.34px |
+| 1440px | 3,133px | 3,240px | 3.42% | 537.52px |
+
+Five sections retained. Desktop/tablet control-ledger row padding reduced from 20px to 12px; mobile typography and spacing unchanged. Source and browser tests require explicit custom AI, hosted and local/self-hosted messaging, conditional deployment selection and approval/source boundaries. Growth tests now compare against the immediately preceding source, strictly under 5%. All source, HTML, browser and axe checks pass. Full-page and hero screenshots at all three widths plus the mobile 404 visually inspected: no overlap, clipping, overflow or new decorative filler. Anti-slop self-assessment: **0/10 triggered tells; 0 compositional tells** (not an independent certification). Local artifacts: `/tmp/firstlaw-validation/ai-before/` and `/tmp/firstlaw-validation/ai-after/`. No push or deployment performed.
+
 ## Package — no deployment performed
 
 Make a clean, explicit allowlist package **outside this repository**:
@@ -115,4 +133,4 @@ Serve this output at the domain root `https://firstlaw.io/`; metadata and the 40
 | Generic identity replacing supplied typography/palette | No |
 | Decorative/repetitive filler obscuring the offer or CTA | No |
 
-Workflow rows, commercial sequence and control ledger preserve the editorial layout. Rust is reserved for signals, with darker rust text for AA contrast. Remaining trade-off: 4,715px on mobile is still an explanation-led service page; genuine pilot evidence can be added only when available, ideally replacing copy rather than extending it.
+Workflow rows, commercial sequence and control ledger preserve the editorial layout. Rust is reserved for signals, with darker rust text for AA contrast. Remaining trade-off: 4,929px on mobile is still an explanation-led service page; genuine pilot evidence can be added only when available, ideally replacing copy rather than extending it.

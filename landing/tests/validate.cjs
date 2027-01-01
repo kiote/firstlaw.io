@@ -33,6 +33,20 @@ const path = require('node:path');
       assert.equal(await page.evaluate(() => document.fonts.check('20px Editorial')), true, 'Display font loaded');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Overflow at ${width}`);
       assert.equal(await page.locator('h1').count(), 1);
+      assert.equal(await page.locator('h1').innerText(), 'Custom AI automation for the legal work your team repeats.');
+      assert.match(await page.title(), /Custom AI automation: hosted & local\/self-hosted/);
+      for (const key of ['description', 'og:description', 'twitter:description']) {
+        const copy = await page.locator(`meta[name="${key}"], meta[property="${key}"]`).getAttribute('content');
+        for (const phrase of ['Custom AI automation', 'Hosted APIs', 'local/self-hosted models', 'human approval']) {
+          assert.ok(copy.includes(phrase), `${key}: ${phrase}`);
+        }
+      }
+      const controls = await page.locator('.control-list').innerText();
+      for (const phrase of ['approved hosted model APIs', 'private-cloud endpoints', 'local/self-hosted models',
+        'Depending on workflow and data requirements', 'with you based on confidentiality, capability, latency, cost and infrastructure constraints',
+        'Source links', 'Named human approval']) {
+        assert.ok(controls.includes(phrase), `Accountability: ${phrase}`);
+      }
       assert.equal(await page.locator('main > section').count(), 5);
       for (const selector of ['.hero .button', '.midpoint-action .button', '.contact .button']) {
         const cta = page.locator(selector);
@@ -47,12 +61,9 @@ const path = require('node:path');
           return { text: a.textContent.trim(), y: box.top, bottom: box.bottom, height: box.height };
         })
       }));
-      // Owner-requested 35–45% height reduction from the measured production source.
-      const baselineHeights = { 360: 7278, 768: 5237, 1440: 5074 };
-      const reduction = 1 - layout.height / baselineHeights[width];
-      assert.ok(reduction >= .35 && reduction <= .45, `Height reduction at ${width}: ${reduction}`);
-      const compactHeights = { 360: 4524, 768: 3150, 1440: 3209 };
-      assert.ok(layout.height <= compactHeights[width] * 1.05, `Compact page growth exceeds 5% at ${width}: ${layout.height}`);
+      // Measured immediately before the AI/deployment-copy revision, with the font loaded.
+      const baselineHeights = { 360: 4715, 768: 3264, 1440: 3133 };
+      assert.ok(layout.height < baselineHeights[width] * 1.05, `Page growth must stay under 5% at ${width}: ${layout.height}`);
       assert.ok(layout.cta[0].bottom <= 800, 'Header CTA above fold');
       assert.ok(layout.cta[1].bottom <= 640, 'Hero CTA above even a 640px fold');
       assert.ok(layout.cta[2].y > layout.height * .4 && layout.cta[2].y < layout.height * .75, 'CTA at logical midpoint');

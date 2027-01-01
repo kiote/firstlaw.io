@@ -96,7 +96,7 @@ h1 > span { color: var(--rust-text); }
 .accountability-intro h2 { margin-top: 20px; }
 .accountability-intro > p:not(.eyebrow) { margin-top: 22px; max-width: 420px; }
 .accountability-intro .small { color: var(--muted); }
-.control-list > div { border-top: 1px solid #b9b7b0; padding-block: 20px; }
+.control-list > div { border-top: 1px solid #b9b7b0; padding-block: 12px; }
 .control-list > div:first-child { border-top: 2px solid var(--navy); }
 .control-list dt { font: 25px/1.2 var(--display); }
 .control-list dd { margin-top: 8px; font-size: 14px; max-width: 475px; color: #454c56; }
