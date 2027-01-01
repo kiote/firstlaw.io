@@ -54,7 +54,13 @@ print('PASS CSS asset references')
 html = (ROOT / 'index.html').read_text().lower()
 for phrase in ('revolutionise', 'cutting-edge', 'seamless', 'unlock', 'transform your business', 'advokaadibüroo', 'info@firstlaw.io'):
     assert phrase not in html, f'Unsupported or prohibited copy: {phrase}'
-assert 'fictional clause' in html
+assert 'fictional clause' not in html
 assert 'does not decide whether a contract is legally acceptable' in html
+assert html.count('request a 20-minute workflow call <span') == 3
+assert 'tell us about a workflow <span' in html
+assert 'email us to arrange' in html
+assert html.count('<section ') == 5, 'Keep the homepage compact'
+for removed in ('review-note', 'qualification', 'other-workflows', 'asimov'):
+    assert removed not in html, f'Removed long-form content: {removed}'
 assert not re.search(r'<(?:script|form|iframe)\b', html)
 print('PASS copy boundaries: no hype, obsolete mailbox, runtime scripts, form, or embedded trackers')

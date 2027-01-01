@@ -1,6 +1,8 @@
 # First Law of Robotics — static landing page
 
-Editorial Signal identity; one productised legal/compliance workflow service. The contract review note is explicitly fictional. No platform, client, performance or autonomous-advice claims. No prices published.
+Editorial Signal identity; one productised legal/compliance workflow service. Compact homepage: quiet header → hero → contract-review offer → Diagnostic / 21-Day Pilot / Support → accountability → final email CTA. No platform, client, performance or autonomous-advice claims. No prices published.
+
+The header invites visitors to **tell us about a workflow**; the hero, post-sequence midpoint and final section invite them to **request a 20-minute workflow call**. All use `mailto:robotics@firstlaw.io`, with an encoded subject. These are email requests, not a booking system. The hero and final section explain that email arranges the conversation; the final section asks visitors not to send sensitive material.
 
 ## Source
 
@@ -25,9 +27,21 @@ npm install --prefix /tmp/firstlaw-validation playwright @axe-core/playwright ht
 NODE_PATH=/tmp/firstlaw-validation/node_modules node landing/tests/validate.cjs
 ```
 
-Browser tests use installed Google Chrome (`channel: chrome`). Set `BASE_URL` to the temporary server URL if using a port other than 4173. Screenshots go to `/tmp/firstlaw-screenshots/` by default; override `SCREENSHOT_DIR` if needed. Tools are development-only and never required by visitors. Python’s preview server does not automatically use the custom 404; inspect `/404.html` directly.
+Browser tests use installed Google Chrome (`channel: chrome`). Set `BASE_URL` to the temporary server URL if using a port other than 4173. Screenshots and `metrics.json` go to `/tmp/firstlaw-validation/after/` by default; override `SCREENSHOT_DIR` if needed. Tools are development-only and never required by visitors. Python’s preview server does not automatically use the custom 404; inspect `/404.html` directly.
 
-Tests cover HTML validation, local source/asset references, unique IDs, anchors, mailto targets, SEO metadata, loaded font, no horizontal overflow at 360/768/1440px, axe WCAG 2.1 AA, console/network errors, skip link, keyboard focus, reduced motion, mobile 404, no-JS navigation, and font fallback. Automated accessibility checks are not a full accessibility certification. Desktop/mobile full-page and hero screenshots were also visually reviewed.
+Tests cover HTML validation, local source/asset references, unique IDs, anchors, mailto targets and CTA labels, SEO metadata, loaded font, no horizontal overflow at 360/768/1440px, axe WCAG 2.1 AA, console/network errors, skip link, keyboard focus, reduced motion, mobile 404, no-JS navigation, and font fallback. They also assert the compact five-section main, a 35–45% height reduction from the measured baseline, hero CTA visibility within a 640px fold and a repeated CTA at a logical midpoint. Automated accessibility checks are not a full accessibility certification. Full-page and hero screenshots at all three widths were visually reviewed.
+
+### Owner-feedback revision measurements
+
+Measured locally in installed Google Chrome via Playwright, CSS pixels, device scale 1, 800px viewport height, font loaded; `document.documentElement.scrollHeight`. The unchanged baseline was validated and captured before editing. No remote deployment was involved.
+
+| Viewport width | Before | After | Reduction | Hero CTA top–bottom | Midpoint CTA top | Final CTA top |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 360px | 7,278px | 4,524px | 37.84% | 446.92–503.52px | 2,898.97px | 4,166.63px |
+| 768px | 5,237px | 3,150px | 39.85% | 480.53–541.13px | 2,105.47px | 2,799.72px |
+| 1440px | 5,074px | 3,209px | 36.76% | 552.80–613.39px | 2,151.61px | 2,852.48px |
+
+Header email CTA tops: 18px / 26.28px / 26.28px respectively. Midpoint means after the commercial sequence, about 64–67% through the page, before accountability. Removed the fictional contract example, fit/not-fit section, secondary workflow catalogue and Asimov origin section; retained only the one-line brand idea and compact service exclusions. Spacing and typography remain deliberately editorial, not miniaturised to force a shorter page.
 
 To regenerate the raster assets with the preview server running:
 
@@ -72,12 +86,19 @@ Serve this output at the domain root `https://firstlaw.io/`; metadata and the 40
 
 ## Anti-slop audit — self-assessment
 
-**0/10 triggered tells (lower is better); 0 compositional tells.** This diagnostic counts triggered tells, not design quality points.
+**0/10 triggered tells (lower is better); 0 compositional tells.** Self-assessment after screenshot review; this counts triggered tells, not design quality points or an independent certification.
 
-- Correct surface: decide/learn service page, not a dashboard or platform launch.
-- No default feature-tile grid: workflow sequence, commercial rows, control ledger and qualification lists.
-- No center-stack dependence: asymmetric typography, marginal scope note and varied editorial sections.
-- No decorative stock imagery, gradients, glass, fake metrics, logos, testimonials or invented case studies.
-- Concrete deliverables and human-review boundaries; fictional clause clearly labelled.
-- Supplied palette and condensed font; rust reserved for signals, with darker rust text for AA contrast.
-- Remaining trade-off: this is an explanation-led page with substantial mobile scroll; real, measured pilot evidence should replace or supplement the fictional note only when available.
+| Trigger | Present? |
+| --- | --- |
+| Wrong surface (dashboard/platform launch instead of a service offer) | No |
+| Default floating feature-card grid | No |
+| Repeated centre-stack composition | No |
+| Stock imagery or literal robot/circuit decoration | No |
+| Generic AI gradients or glassmorphism | No |
+| Invented metrics, logos, testimonials or case studies | No |
+| Vague hype instead of concrete deliverables | No |
+| Fake booking, demo UI or unavailable infrastructure | No |
+| Generic identity replacing supplied typography/palette | No |
+| Decorative/repetitive filler obscuring the offer or CTA | No |
+
+Workflow rows, commercial sequence and control ledger preserve the editorial layout. Rust is reserved for signals, with darker rust text for AA contrast. Remaining trade-off: 4,524px on mobile is still an explanation-led service page; genuine pilot evidence can be added only when available, ideally replacing copy rather than extending it.
