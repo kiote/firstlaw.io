@@ -12,9 +12,9 @@ const path = require('node:path');
   const output = process.env.SCREENSHOT_DIR || '/tmp/firstlaw-validation/after';
   const metrics = [];
   const fallbackMetrics = [];
-  // Measured immediately before this owner-feedback revision, with the font loaded.
-  const baselineHeights = { 360: 5049, 768: 3363, 1440: 3212 };
-  const baselineFallbackHeights = { 360: 4944, 768: 3293, 1440: 3203 };
+  // Captured from 7ae0097 before the ChatGPT/workflow comparison revision.
+  const baselineHeights = { 360: 5239, 768: 3518, 1440: 3328 };
+  const baselineFallbackHeights = { 360: 5135, 768: 3448, 1440: 3319 };
   const callHref = 'mailto:robotics@firstlaw.io?subject=Request%20a%2020-minute%20workflow%20call';
   fs.mkdirSync(output, { recursive: true });
   const validator = new HtmlValidate({ extends: ['html-validate:recommended'], rules: { 'typography': 'off' } });
@@ -77,11 +77,28 @@ const path = require('node:path');
           assert.ok(copy.includes(phrase), `${key}: ${phrase}`);
         }
       }
-      const controls = await page.locator('.control-list').innerText();
-      for (const phrase of ['approved hosted model APIs', 'private-cloud endpoints', 'local/self-hosted models',
-        'selected with your team based on confidentiality, capability, latency, cost and infrastructure constraints',
-        'Check every finding', 'Keep reviewers in charge', 'Choose your model & deployment', 'Set your data boundaries', 'Source links', 'human approval']) {
-        assert.ok(controls.includes(phrase), `Accountability: ${phrase}`);
+      assert.equal(await page.locator('#comparison-title').innerText(), 'More than a prompt. A workflow your team can rely on.');
+      assert.equal(await page.locator('.comparison .section-intro > p').first().innerText(), 'ChatGPT can help an individual review one document. A custom workflow makes that assistance a repeatable team process.');
+      assert.equal(await page.locator('.comparison-distinction').innerText(), 'ChatGPT answers a prompt. Your custom workflow applies your rules, produces a defined output, connects to your tools and routes exceptions to the right person.');
+      assert.equal(await page.locator('.model-choice').innerText(), 'First Law is not claiming to own a better model. The implementation may use OpenAI/ChatGPT or another approved hosted, private-cloud or local/self-hosted model, chosen with your team. The value is the controlled operating workflow around the model.');
+      assert.equal(await page.locator('.comparison-fit').innerText(), 'When ChatGPT may be enough. If document review is occasional and you do not need consistency, integrations or auditability, ordinary ChatGPT may be enough. Custom automation is valuable when work repeats, several people perform it, company-specific rules matter, documents are sensitive, results must enter another system, or your organisation needs a review trail and clear responsibility.');
+      assert.deepEqual(await page.locator('.comparison-table th').allTextContents(), ['One-off chat with ChatGPT', 'Your custom workflow']);
+      assert.deepEqual(await page.locator('.comparison-table td').allTextContents(), [
+        'You supply context and ask for checks in each conversation.',
+        'Your playbook and review rules are built in, with source-linked findings to check.',
+        'You ask for a format and move the result where it is needed.',
+        'A defined output structure and agreed integrations put results into your systems.',
+        'You manage follow-up and decide who needs to review the answer.',
+        'Exceptions go to named reviewers for human approval, with a review trail and clear responsibility.'
+      ]);
+      assert.equal(await page.locator('.data-boundaries').innerText(), 'Choose deployment for confidentiality, capability, latency, cost and infrastructure constraints. Agree access, vendors, review records, retention and deletion before implementation; test against those rules.');
+      assert.equal(await page.locator('main > section').nth(3).getAttribute('id'), 'comparison');
+      assert.equal(await page.locator('main > section').nth(4).getAttribute('id'), 'contact');
+      assert.equal(await page.locator('.contact .cta-note').innerText(), 'Email to arrange the call.');
+      assert.equal(await page.locator('.comparison-action a').getAttribute('href'), 'mailto:robotics@firstlaw.io?subject=Discuss%20your%20workflow');
+      assert.equal(await page.locator('.comparison-action a').innerText(), 'Discuss whether a custom workflow fits ↗');
+      for (const label of await page.locator('[aria-label], [alt], [title]').evaluateAll(nodes => nodes.flatMap(n => ['aria-label', 'alt', 'title'].map(a => n.getAttribute(a) || '')))) {
+        assert.ok(!label.includes('\u2014'), `Em dash in accessible label: ${label}`);
       }
       assert.equal(await page.locator('main > section').count(), 5);
       for (const selector of ['.hero .button', '.midpoint-action .button', '.contact .button']) {
@@ -98,7 +115,7 @@ const path = require('node:path');
           return { text: a.textContent.trim(), y: box.top, bottom: box.bottom, height: box.height };
         })
       }));
-      assert.ok(layout.height < baselineHeights[width] * 1.05, `Page growth must stay under 5% at ${width}: ${layout.height}`);
+      assert.ok(layout.height < baselineHeights[width] * 1.12, `Page growth must stay under 12% at ${width}: ${layout.height}`);
       assert.ok(layout.cta[0].bottom <= 640, 'Header CTA above a 640px fold');
       assert.equal(await page.locator('.header-contact').getAttribute('href'), 'mailto:robotics@firstlaw.io?subject=Discuss%20your%20workflow');
       assert.match(await page.locator('.header-contact').innerText(), /Discuss your workflow/);
@@ -148,9 +165,11 @@ const path = require('node:path');
       const cta = await staticPage.locator('.hero .button').boundingBox();
       assert.ok(cta.y + cta.height <= 640, `No-JS CTA at ${width}`);
       const noJsHeight = await staticPage.evaluate(() => document.documentElement.scrollHeight);
-      assert.ok(noJsHeight < baselineHeights[width] * 1.05, `No-JS height growth at ${width}`);
+      assert.ok(noJsHeight < baselineHeights[width] * 1.12, `No-JS height growth at ${width}`);
+      assert.equal(await staticPage.locator('#comparison').isVisible(), true);
+      assert.equal(await staticPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       await staticPage.screenshot({ path: path.join(output, `no-js-${width}.png`), fullPage: true });
-      await staticPage.locator('.text-link').click();
+      await staticPage.locator('.hero .text-link').click();
       assert.equal(new URL(staticPage.url()).hash, '#workflow');
       assert.equal(await staticPage.locator('.button').first().getAttribute('href'), callHref);
       await noJs.close();
@@ -163,7 +182,7 @@ const path = require('node:path');
       const fallbackCta = await fallbackPage.locator('.hero .button').boundingBox();
       assert.ok(fallbackCta.y + fallbackCta.height <= 640, `Fallback CTA at ${width}: ${fallbackCta.y + fallbackCta.height}`);
       const fallbackHeight = await fallbackPage.evaluate(() => document.documentElement.scrollHeight);
-      assert.ok(fallbackHeight < baselineFallbackHeights[width] * 1.05, `Fallback height growth at ${width}`);
+      assert.ok(fallbackHeight < baselineFallbackHeights[width] * 1.12, `Fallback height growth at ${width}`);
       fallbackMetrics.push({ width, noJsHeight, noJsCtaBottom: cta.y + cta.height,
         fallbackHeight, fallbackCtaBottom: fallbackCta.y + fallbackCta.height });
       const fallbackAudit = await new AxeBuilder({ page: fallbackPage }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();

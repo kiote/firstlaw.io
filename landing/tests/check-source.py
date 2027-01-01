@@ -53,7 +53,13 @@ for filename in ('index.html', '404.html'):
     assert '\u2014' not in ''.join(page.title), 'Em dash in metadata title'
     assert all('\u2014' not in value for value in page.meta.values()), 'Em dash in OG/Twitter metadata'
     assert all('\u2014' not in value for value in page.accessible_labels), 'Em dash in accessible copy'
+    # Check decoded public copy, including metadata and encoded email subjects.
+    public_copy = [*page.text, *page.title, *page.meta.values(),
+                   *page.accessible_labels, *(unquote(ref) for ref in page.refs)]
+    sell_terms = re.findall(r'\b(?:sell|selling|sells|sold)\b', ' '.join(public_copy), re.I)
+    assert not sell_terms, f'{filename}: prohibited public wording {sell_terms}; use offer or offering'
     for ref in page.refs:
+        assert '\u2014' not in unquote(ref), 'Em dash in link or encoded email subject'
         url = urlsplit(ref)
         if url.scheme == 'mailto':
             assert url.path == 'robotics@firstlaw.io', ref
@@ -79,14 +85,33 @@ for filename in ('index.html', '404.html'):
         visible = ' '.join(page.text)
         first_person = re.findall(r"\b(?:we(?:[’'](?:ll|re|ve|d))?|us|our|ours|ourselves|i|me|my|mine|myself)\b", visible, re.I)
         assert len(first_person) <= 3, f'Company-centred copy regression: {first_person}'
-        assert 'We build and test against your agreed controls.' in visible
+        for phrase in (
+            'More than a prompt. A workflow your team can rely on.',
+            'ChatGPT can help an individual review one document. A custom workflow makes that assistance a repeatable team process.',
+            'ChatGPT answers a prompt. Your custom workflow applies your rules, produces a defined output, connects to your tools and routes exceptions to the right person.',
+            'First Law is not claiming to own a better model. The implementation may use OpenAI/ChatGPT or another approved hosted, private-cloud or local/self-hosted model, chosen with your team. The value is the controlled operating workflow around the model.',
+            'Discuss whether a custom workflow fits',
+            'When ChatGPT may be enough.',
+            'If document review is occasional and you do not need consistency, integrations or auditability, ordinary ChatGPT may be enough. Custom automation is valuable when work repeats, several people perform it, company-specific rules matter, documents are sensitive, results must enter another system, or your organisation needs a review trail and clear responsibility.',
+            'One-off chat with ChatGPT', 'Your custom workflow',
+            'You supply context and ask for checks in each conversation.',
+            'Your playbook and review rules are built in, with source-linked findings to check.',
+            'You ask for a format and move the result where it is needed.',
+            'A defined output structure and agreed integrations put results into your systems.',
+            'You manage follow-up and decide who needs to review the answer.',
+            'Exceptions go to named reviewers for human approval, with a review trail and clear responsibility.',
+            'Choose deployment for confidentiality, capability, latency, cost and infrastructure constraints. Agree access, vendors, review records, retention and deletion before implementation; test against those rules.'
+        ):
+            assert phrase in visible, f'Missing exact comparison copy: {phrase}'
+        assert re.findall(r'<section[^>]*\bid="([^"]+)"', (ROOT / filename).read_text()) == ['workflow', 'approach', 'comparison', 'contact'], 'Comparison immediately before email CTA'
+        print('PASS exact comparison: individual/team distinction, model honesty, qualification, rules, outputs, integrations and approval')
         print(f'PASS outcome narrative: {len(first_person)} first-person tokens (source body, including nav)')
         assert page.meta['og:url'] == 'https://firstlaw.io/'
         assert page.meta['og:image'] == 'https://firstlaw.io/assets/og-image.png'
         assert (ROOT / 'assets/og-image.png').is_file()
     else:
         assert page.meta['robots'] == 'noindex'
-    print(f'PASS source: {filename}, references, IDs, headings, mailto, metadata')
+    print(f'PASS source: {filename}, references, IDs, headings, mailto, metadata, no sell-terms in public copy')
 
 for ref in re.findall(r'url\(["\']?([^"\')]+)', (ROOT / 'styles.css').read_text()):
     assert (ROOT / ref).is_file(), f'Missing CSS asset: {ref}'
@@ -112,11 +137,10 @@ for phrase in ('spend less time on <span>repetitive legal review.',
                'get a scoped plan', 'try your custom workflow', 'approve &amp; take ownership',
                'one or two agreed integrations', 'named reviewers approve outputs'):
     assert phrase in html, f'Missing client outcome: {phrase}'
-for phrase in ('check every finding', 'keep reviewers in charge', 'choose your model &amp; deployment',
-               'set your data boundaries', 'approved hosted model apis',
-               'private-cloud endpoints', 'local/self-hosted models',
-               'selected with your team based on confidentiality, capability, latency, cost and infrastructure constraints',
-               'source links let you check', 'human approval'):
+for phrase in ('approved hosted, private-cloud or local/self-hosted model',
+               'chosen with your team', 'source-linked findings', 'human approval',
+               'agree access, vendors, review records, retention and deletion',
+               'confidentiality, capability, latency, cost and infrastructure constraints'):
     assert phrase in html, f'Missing deployment or accountability benefit: {phrase}'
 for phrase in ('we design', 'our approach', 'show us the process', 'we select the model'):
     assert phrase not in html, f'Company-centred copy regression: {phrase}'

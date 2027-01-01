@@ -93,14 +93,19 @@ h1 > span { color: var(--rust-text); }
 .midpoint-action { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 28px; }
 .midpoint-action p { font-size: 15px; }
 .accountability { background: var(--paper); border-block: 1px solid var(--line); }
-.accountability-layout { display: grid; grid-template-columns: 1fr 1.25fr; gap: 100px; }
-.accountability-intro h2 { margin-top: 20px; }
-.accountability-intro > p:not(.eyebrow) { margin-top: 22px; max-width: 420px; }
-.accountability-intro .small { color: var(--muted); }
-.control-list > div { border-top: 1px solid #b9b7b0; padding-block: 12px; }
-.control-list > div:first-child { border-top: 2px solid var(--navy); }
-.control-list dt { font: 25px/1.2 var(--display); }
-.control-list dd { margin-top: 8px; font-size: 14px; max-width: 475px; color: #454c56; }
+.comparison .section-space { padding-block: 32px; }
+.comparison-distinction { margin-top: 12px; font-weight: 600; }
+.comparison-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 24px; font-size: 14px; }
+.comparison-table caption { text-align: left; padding-bottom: 10px; color: var(--rust-text); }
+.comparison-table th { text-align: left; font: 26px/1.2 var(--display); border-top: 2px solid var(--navy); }
+.comparison-table th, .comparison-table td { vertical-align: top; padding: 8px 24px 8px 0; border-bottom: 1px solid #b9b7b0; }
+.comparison-table th + th, .comparison-table td + td { padding-left: 24px; padding-right: 0; border-left: 1px solid #b9b7b0; }
+.model-choice { margin-top: 20px; font-size: 15px; }
+.data-boundaries { margin-top: 8px; color: var(--muted); }
+.comparison-fit { margin-top: 20px; font-size: 15px; }
+.comparison-action { margin-top: 12px; }
+.comparison-action .text-link { padding-block: 0; }
+.comparison-boundary { margin-top: 12px; color: var(--muted); }
 .contact-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 100px; padding-block: 64px; align-items: center; }
 .contact h2 { margin-top: 20px; }
 .contact-layout > div > p:not(.eyebrow) { max-width: 480px; font-size: 15px; margin-top: 20px; color: #d4d4d3; }
@@ -121,7 +126,7 @@ h1 > span { color: var(--rust-text); }
   h1 { font-size: 70px; }
   .hero-copy { font-size: 17px; }
   .section-heading { column-gap: 40px; }
-  .accountability-layout, .contact-layout { gap: 55px; }
+  .contact-layout { gap: 55px; }
 }
 @media (max-width: 800px) {
   .wrap { width: calc(100% - 48px); }
@@ -143,7 +148,6 @@ h1 > span { color: var(--rust-text); }
   .midpoint-action { align-items: start; }
   .midpoint-action p { max-width: 260px; }
   .midpoint-action .button { flex-shrink: 0; }
-  .accountability-layout { gap: 40px; grid-template-columns: 1fr 1.1fr; }
   .contact-layout { grid-template-columns: 1.1fr 1fr; gap: 30px; }
 }
 @media (max-width: 600px) {
@@ -192,10 +196,9 @@ h1 > span { color: var(--rust-text); }
   .sequence-detail { grid-column: 2; }
   .midpoint-action { display: block; margin-top: 24px; }
   .midpoint-action p { max-width: none; margin-bottom: 16px; }
-  .accountability-layout { display: block; }
-  .accountability-intro p:not(.eyebrow) { margin-top: 20px; }
-  .control-list { margin-top: 28px; }
-  .control-list > div { padding-block: 18px; }
+  .comparison-table th { font-size: 24px; }
+  .comparison-table th, .comparison-table td { padding: 8px 12px 8px 0; }
+  .comparison-table th + th, .comparison-table td + td { padding-left: 12px; }
   .contact-layout { display: block; padding-block: 48px; }
   .contact h2 { font-size: 42px; }
   .contact .eyebrow { font-size: 10px; }
@@ -215,6 +218,5 @@ h1 > span { color: var(--rust-text); }
   .section-space, .contact-layout { padding-block: 25px; }
   .skip-link, .hero-actions, .site-header nav, .header-contact, .midpoint-action .button, .contact-action .button, .site-footer > a:last-child { display: none; }
   .dark-section p, .dark-section .eyebrow, .dark-section .section-number { color: black; }
-  .accountability-layout { gap: 25px; }
-  .workflow-steps li, .control-list > div, .engagement-sequence li { break-inside: avoid; }
+  .workflow-steps li, .comparison-table tr, .engagement-sequence li { break-inside: avoid; }
 }
