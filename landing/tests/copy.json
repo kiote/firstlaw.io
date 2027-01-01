@@ -1,0 +1,44 @@
+{
+  "sections": ["hero", "symptoms", "discovery", "workflow", "comparison", "contact"],
+  "title": "Routine legal review slowing work down? | First Law of Robotics",
+  "socialTitle": "Stop letting routine legal review slow down the work.",
+  "description": "Legal review queues, repeated checks or inconsistent rules? Start with what slows your team down. Custom AI automation discovery identifies a useful first workflow, with human approval.",
+  "cta": "Tell us what is slowing your team down",
+  "href": "mailto:robotics@firstlaw.io?subject=What%20is%20slowing%20our%20team%20down",
+  "copy": {
+    "h1": "Stop letting routine legal review slow down the work.",
+    ".hero-label": "Custom AI automation for legal and compliance teams.",
+    ".hero-copy": "Contracts, DPAs and questionnaires keep returning to the same people for the same checks. A custom AI workflow can prepare the first pass, highlight exceptions and send only the decisions that need human judgment.",
+    ".hero-context": "Shorter queues · Less repetitive checking · Consistent rules · Clear exceptions.",
+    "#symptoms-title": "Does this sound familiar?",
+    "#discovery-title": "You do not need to know what to automate.",
+    "#discovery .section-intro": "Start with the delay, repeated work or inconsistency. We diagnose whether custom automation is worthwhile and which first workflow offers the clearest operational benefit.",
+    ".entry-paths > div:first-child dt": "Know the workflow?",
+    ".entry-paths > div:first-child dd": "We scope it with you: documents, rules, reviewers, tools and acceptance criteria.",
+    ".entry-paths > div:last-child dt": "Only know the pain?",
+    ".entry-paths > div:last-child dd": "We map candidate workflows and recommend the best first pilot, or explain why automation is not worthwhile.",
+    ".workflow-benefit": "At the end of the pilot, your team has a working custom AI workflow, source-linked findings, exception routing, integrations, acceptance tests and handover.",
+    ".pilot-example": "One likely first workflow: contract intake and review. If discovery points here, the pilot extracts terms, checks your playbook and prepares exceptions for review. It is an example, not a required starting point.",
+    "#comparison-title": "ChatGPT may be enough.",
+    ".comparison-fit": "For occasional review without a need for consistency, integrations or auditability, ordinary ChatGPT may be enough. A custom workflow is useful when repeated work needs shared rules and clear responsibility.",
+    ".comparison-distinction": "ChatGPT answers a prompt. A custom workflow applies your rules, produces source-linked findings, connects to your tools and routes exceptions to named reviewers.",
+    ".model-choice": "We are not claiming to own a better model. Depending on workflow and data requirements, we select approved hosted model APIs, private-cloud endpoints or local/self-hosted models with your team, based on confidentiality, capability, latency, cost and infrastructure constraints.",
+    ".data-boundaries": "We agree access, vendors, review records, retention and deletion before implementation and test against those rules.",
+    ".contact .cta-note": "Email to start a conversation."
+  },
+  "symptoms": [
+    "Deals wait while contracts sit in review.",
+    "Skilled people repeatedly extract the same terms.",
+    "Rules live in people's heads or scattered files.",
+    "Important exceptions are mixed with routine documents.",
+    "Review and approval status is hard to track.",
+    "ChatGPT experiments remain individual, not a reliable team process."
+  ],
+  "discovery": [
+    "Current process map",
+    "Recommended first candidate",
+    "What remains human",
+    "Feasibility and data-risk assessment",
+    "Defined pilot scope and acceptance criteria"
+  ]
+}

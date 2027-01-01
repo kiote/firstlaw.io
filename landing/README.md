@@ -1,14 +1,14 @@
 # First Law of Robotics — static landing page
 
-Editorial Signal identity; custom automation around each client’s existing legal/compliance process. Compact homepage: quiet header → client-outcome hero → custom contract-review deliverables → Scope / Pilot / Approve → one-off chat / custom workflow comparison → final email CTA. No platform, client, performance or autonomous-advice claims. No prices published.
+Editorial Signal identity; custom automation around each client’s existing legal/compliance process. Current compact homepage: pain-first hero → symptom recognition → diagnostic entry offering → working pilot result → compact ChatGPT/deployment distinction → final email CTA. Six sections; contract intake and review is an example, not a prerequisite. No platform, client, performance or autonomous-advice claims. No prices published.
 
-The header invites visitors to **discuss your workflow**; the hero, post-sequence midpoint and final section invite them to **request a 20-minute workflow call**. All use `mailto:robotics@firstlaw.io`, with an encoded subject. The comparison adds a nearby text CTA, **discuss whether a custom workflow fits**, using the same email address and the “Discuss your workflow” subject. These are email requests, not a booking system. The hero and final section explain that email arranges the conversation; the final section asks visitors not to send sensitive material.
+The hero, discovery midpoint and final section invite visitors to **tell us what is slowing your team down**. The header uses **describe the delay**. All link honestly to `mailto:robotics@firstlaw.io?subject=What%20is%20slowing%20our%20team%20down`; there is no booking system or runtime JavaScript. The final section asks visitors not to send contracts or sensitive personal data.
 
 ## Owner naming correction
 
 The homepage title suffix is **First Law of Robotics**. Model honesty uses accountable company voice: “We are not claiming to own a better model.” Full-name brand, accessible labels, site metadata and footer are preserved. Source checks reject standalone `First Law` unless immediately followed by `of Robotics` across decoded public copy, titles, metadata, accessible labels and links. Mutation checks confirmed shorthand rejection and full-name acceptance. The explicit end-of-pilot result, no-em-dash and no-sell-terms guards remain unchanged.
 
-Validation: source checks and full Chrome suite passed at 360/768/1440px, including HTML, assets/fonts, anchors/mailto, overflow, axe AA, keyboard focus, reduced motion, console/network, mobile 404, no-JS and blocked-font fallback. Heights: 5,837 / 3,912 / 3,586px. Local artifacts: `/tmp/firstlaw-validation/after/`. No deployment.
+Current validation: source checks and full Chrome suite passed at 360/768/1440px, including HTML, assets/fonts, anchors/mailto, overflow, axe AA, keyboard focus, reduced motion, console/network, mobile 404, no-JS and blocked-font fallback. Heights: 5,373 / 3,588 / 3,343px. Local artifacts: `/tmp/firstlaw-validation/pain-after/`. No push or deployment. Earlier revision notes below are historical.
 
 ## Source
 
@@ -35,7 +35,7 @@ NODE_PATH=/tmp/firstlaw-validation/node_modules node landing/tests/validate.cjs
 
 Browser tests use installed Google Chrome (`channel: chrome`). Set `BASE_URL` to the temporary server URL if using a port other than 4173. Screenshots and `metrics.json` go to `/tmp/firstlaw-validation/after/` by default; override `SCREENSHOT_DIR` if needed. Tools are development-only and never required by visitors. Python’s preview server does not automatically use the custom 404; inspect `/404.html` directly.
 
-Tests cover HTML validation, local source/asset references, unique IDs, anchors, mailto targets and CTA labels, SEO metadata, loaded font, no horizontal overflow at 360/768/1440px, axe WCAG 2.1 AA, console/network errors, skip link, keyboard focus, reduced motion, mobile 404, no-JS navigation, and font fallback. They also assert the compact five-section main, strictly under 12% page-height growth from the immediately preceding revision, exact outcome-led hero and comparison copy, the honest occasional-review qualification, concrete deliverables and client journey, conditional deployment choice, a maximum of three first-person tokens in source-body/rendered copy, hero/header CTA visibility within a 640px fold and a repeated CTA at a logical midpoint. No-JS and blocked-font fallback tests run at all three widths; fallback also receives an axe AA audit. Automated accessibility checks are not a full accessibility certification. Full-page and hero screenshots at all three widths were visually reviewed.
+Tests cover HTML validation, local source/asset references, unique IDs, anchors, mailto targets and CTA labels, SEO metadata, loaded font, no horizontal overflow at 360/768/1440px, axe WCAG 2.1 AA, console/network errors, skip link, keyboard focus, reduced motion, mobile 404, no-JS navigation, and font fallback. Shared `tests/copy.json` asserts the exact pain-first hero, six symptoms, no-need-to-know message, two entry paths, five discovery outputs, explicit end result, contract review as an example, honest ChatGPT qualification and conditional deployment selection. Six main sections and zero page-height growth against the immediately preceding commit are required in all three modes. Header/hero CTAs must be wholly above a real 640px fold, with a repeated CTA after discovery. Naming and prohibited-wording guards cover decoded body text, metadata, labels and email subjects, with mutation self-tests. Accountable “we” and the requested “tell us” CTA replace the obsolete first-person cap. No-JS and blocked-font checks run at all three widths; fallback also receives an axe AA audit. Automated accessibility checks are not certification. Full-page, hero, no-JS, fallback and mobile 404 screenshots were visually reviewed.
 
 ### Owner-feedback revision measurements
 
@@ -149,7 +149,7 @@ Validation: dependency-free source/reference/metadata/copy checks; HTML validati
 
 Hero, full-page, no-JS, blocked-font and 404 screenshots visually inspected. No clipping, overlap or overflow found. Local artifacts: `/tmp/firstlaw-validation/problem-before/` and `/tmp/firstlaw-validation/problem-after/`. Anti-slop self-assessment: **0/10 triggered design tells; 0 compositional tells** using the checklist below, not independent certification. Automated prohibited-copy triggers: **0/5** (revolutionise, cutting-edge, seamless, unlock, transform your business). First-person tokens remain **1**. No push or deployment.
 
-### ChatGPT / custom workflow comparison (current)
+### ChatGPT / custom workflow comparison (historical)
 
 Owner wording rule: public copy must not use “sell”, “selling”, “sells” or “sold”; use “offer” or “offering” if needed. The source regression check rejects these whole words case-insensitively in both `index.html` and `404.html`, including decoded visible text, titles, metadata, accessible labels and encoded email subjects. Current production copy needs no changes.
 
@@ -188,6 +188,76 @@ Chrome, device scale 1, 800px viewport height, display font ready. Baseline capt
 Validation passed: dependency-free source/reference checks; exact comparison headline, individual/team distinction, both table columns, model honesty and occasional-review qualification; preserved hero, pilot and journey; metadata; decoded em-dash guards for visible copy, title, metadata, accessible labels and email subjects; HTML validation for home/404; Chrome assets/font, overflow, anchors/mailto, console/network, axe WCAG 2.1 AA, keyboard skip/focus, reduced motion and mobile 404; no-JS navigation/email/CTA and blocked-font overflow/CTA/axe at every width. Normal, no-JS and blocked-font growth each remain strictly under 12%. Twelve temporary mutation checks confirmed rejection of altered distinction, qualification and model honesty, plus em dashes in headings, CTA, eyebrow, title, OG metadata, accessible label and an encoded email subject. Production source was not modified by those checks. Automated accessibility checks are not certification.
 
 Home/hero, comparison, no-JS, blocked-font and 404 screenshots visually inspected. No production clipping, overlap or overflow found. Local artifacts: `/tmp/firstlaw-validation/chat-before/` and `/tmp/firstlaw-validation/chat-after/`. Anti-slop self-assessment: **0/10 triggered design tells; 0 compositional tells** using the checklist below, not independent certification. Automated prohibited-copy triggers: **0/5**. First-person tokens: **0**. Production em dashes: **0**. No push or deployment.
+
+## Pain-first revision (current)
+
+Six exact main sections, with the quiet branded header and footer outside `main`:
+1. Hero (no section ID)
+2. `#symptoms`: Does this sound familiar?
+3. `#discovery`: You do not need to know what to automate.
+4. `#workflow`: A working workflow, not just a recommendation.
+5. `#comparison`: ChatGPT may be enough.
+6. `#contact`: Where does the work get stuck?
+
+### Exact hero
+
+- Descriptor: “Custom AI automation for legal and compliance teams.”
+- Headline: “Stop letting routine legal review slow down the work.”
+- Support: “Contracts, DPAs and questionnaires keep returning to the same people for the same checks. A custom AI workflow can prepare the first pass, highlight exceptions and send only the decisions that need human judgment.”
+- Benefits: “Shorter queues · Less repetitive checking · Consistent rules · Clear exceptions.”
+- Primary CTA: “Tell us what is slowing your team down” (decorative arrow hidden from assistive technology).
+- Note: “Email to start a conversation. No booking system.”
+
+### Exact symptom recognition
+
+Heading: “Does this sound familiar?” A ruled list, two columns above mobile, not feature cards:
+- “Deals wait while contracts sit in review.”
+- “Skilled people repeatedly extract the same terms.”
+- “Rules live in people's heads or scattered files.”
+- “Important exceptions are mixed with routine documents.”
+- “Review and approval status is hard to track.”
+- “ChatGPT experiments remain individual, not a reliable team process.”
+
+### Exact entry offering and discovery result
+
+“You do not need to know what to automate.”
+
+“Start with the delay, repeated work or inconsistency. We diagnose whether custom automation is worthwhile and which first workflow offers the clearest operational benefit.”
+
+- **Know the workflow?** “We scope it with you: documents, rules, reviewers, tools and acceptance criteria.”
+- **Only know the pain?** “We map candidate workflows and recommend the best first pilot, or explain why automation is not worthwhile.”
+
+**Your discovery result:** Current process map; Recommended first candidate; What remains human; Feasibility and data-risk assessment; Defined pilot scope and acceptance criteria.
+
+Midpoint invitation: “Describe where work waits or repeats. No workflow brief needed.”
+
+### Exact pilot result and example
+
+“At the end of the pilot, your team has a working custom AI workflow, source-linked findings, exception routing, integrations, acceptance tests and handover.”
+
+“One likely first workflow: contract intake and review. If discovery points here, the pilot extracts terms, checks your playbook and prepares exceptions for review. It is an example, not a required starting point.”
+
+Three compact rows: **Build & connect / Check & route / Test & hand over**. Retained custom implementation (not an off-the-shelf platform or advice-only engagement), one or two agreed integrations, named reviewers, acceptance criteria, team approval and staff handover. The 21-day pilot remains explicitly from agreed scope, limited to one process, business unit and document family. Optional support remains separately scoped. Human boundary: “The system prepares material for human review. It does not make legal decisions.”
+
+The oversized comparison table and redundant journey were replaced by the diagnostic and compact pilot rows. Honest occasional-review ChatGPT qualification, model honesty, requirement-dependent hosted/private-cloud/local-self-hosted selection, data controls and service exclusions remain explicit. Full company name appears only in branding, metadata and footer. Public copy has no em dashes or prohibited offer-wording terms. No unsupported metrics or guarantees added. Supplied font sizes and identity retained; section spacing modestly reduced.
+
+SEO title: “Routine legal review slowing work down? | First Law of Robotics” (shortened to retain the full brand within HTML validator's title limit). OG/Twitter title matches the hero. All three descriptions: “Legal review queues, repeated checks or inconsistent rules? Start with what slows your team down. Custom AI automation discovery identifies a useful first workflow, with human approval.”
+
+### Measurements and validation
+
+Baseline captured from unchanged `7fe6c01` before editing. Installed Google Chrome, 800px viewport height, device scale 1, display font ready; heights are `document.documentElement.scrollHeight` in CSS pixels. CTA visibility also tested at a real 640px viewport height.
+
+| Width | Before | After / no-JS | Reduction | Hero CTA top–bottom | Fallback before → after |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 360px | 5,837px | 5,373px | 7.95% | 550.34–606.94px | 5,762 → 5,364px |
+| 768px | 3,912px | 3,588px | 8.28% | 460.80–521.39px | 3,842 → 3,579px |
+| 1440px | 3,586px | 3,343px | 6.78% | 476.92–537.52px | 3,577 → 3,333px |
+
+Hero CTA bounds are identical in no-JS and fallback. Discovery CTA tops: 2,471.61 / 1,681.55 / 1,640.06px, about 46–49% through the page. Source first-person count is 11; rendered count is 13 (different text-node and `innerText` word boundaries). Responsibility language is deliberately accountable rather than subject to the historical cap.
+
+Passed: dependency-free source/reference/copy/metadata checks; five wording-guard mutations and valid full-name/offering control; HTML validation for home and 404; full Chrome pain-first regression suite at all widths; normal/no-JS/fallback zero-height-growth and above-fold CTA; assets/font, anchors/mailto, overflow, console/network, axe WCAG 2.1 AA, keyboard skip/focus, reduced motion, mobile 404, no-JS navigation and fallback axe. Visual inspection covered hero/full-page/no-JS/fallback at every width plus 404; no clipping, overlap or new decorative filler. Accessibility automation is not certification.
+
+Local artifacts: `/tmp/firstlaw-validation/pain-before/` and `/tmp/firstlaw-validation/pain-after/`; logs in the parent directory. Anti-slop self-assessment: **0/10 triggered design tells; 0 compositional tells**. Automated prohibited-copy triggers: **0/5**. No push or deployment.
 
 ## Package — no deployment performed
 
@@ -241,4 +311,4 @@ Serve this output at the domain root `https://firstlaw.io/`; metadata and the 40
 | Generic identity replacing supplied typography/palette | No |
 | Decorative/repetitive filler obscuring the offer or CTA | No |
 
-Workflow rows, commercial sequence and comparison table preserve the editorial layout. Rust is reserved for signals, with darker rust text for AA contrast. Remaining trade-off: 5,811px on mobile is still an explanation-led service page; genuine pilot evidence can be added only when available, ideally replacing copy rather than extending it.
+Ruled symptom and discovery lists plus compact pilot rows preserve the editorial layout without generic cards. Rust is reserved for signals, with darker rust text for AA contrast. Remaining trade-off: 5,373px on mobile is still an explanation-led service page; genuine pilot evidence can be added only when available, ideally replacing copy rather than extending it.
