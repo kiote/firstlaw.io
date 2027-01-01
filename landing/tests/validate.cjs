@@ -11,6 +11,10 @@ const path = require('node:path');
   const baseUrl = process.env.BASE_URL || 'http://127.0.0.1:4173/';
   const output = process.env.SCREENSHOT_DIR || '/tmp/firstlaw-validation/after';
   const metrics = [];
+  const fallbackMetrics = [];
+  // Measured immediately before this owner-feedback revision, with the font loaded.
+  const baselineHeights = { 360: 5049, 768: 3363, 1440: 3212 };
+  const baselineFallbackHeights = { 360: 4944, 768: 3293, 1440: 3203 };
   const callHref = 'mailto:robotics@firstlaw.io?subject=Request%20a%2020-minute%20workflow%20call';
   fs.mkdirSync(output, { recursive: true });
   const validator = new HtmlValidate({ extends: ['html-validate:recommended'], rules: { 'typography': 'off' } });
@@ -33,14 +37,24 @@ const path = require('node:path');
       assert.equal(await page.evaluate(() => document.fonts.check('20px Editorial')), true, 'Display font loaded');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Overflow at ${width}`);
       assert.equal(await page.locator('h1').count(), 1);
-      assert.equal(await page.locator('h1').innerText(), 'Get repetitive legal work review-ready—without giving up control.');
+      assert.equal(await page.locator('h1').innerText(), 'Spend less time on repetitive legal review.');
       assert.equal(await page.locator('.hero-label').innerText(), 'CUSTOM AI AUTOMATION FOR LEGAL AND COMPLIANCE TEAMS.');
-      assert.equal(await page.locator('.hero-copy').innerText(), 'In 21 days of agreed scope, your team gets a custom AI workflow that works with your documents, playbook, reviewers and existing tools.');
-      assert.equal(await page.locator('.hero-context').innerText(), 'Structured intake · Consistent playbook checks · Source-linked findings · Human approval.');
-      assert.match(await page.title(), /Get legal work review-ready with custom AI/);
+      assert.equal(await page.locator('.hero-copy').innerText(), 'Your team repeatedly extracts the same terms, checks the same clauses and routes the same exceptions. Get a custom AI workflow that handles the repeatable first pass, links every finding to the source and sends exceptions to the right reviewer. Your team keeps the final decision.');
+      assert.equal(await page.locator('.hero-context').innerText(), 'Less manual checking · More consistent reviews · Clear exceptions · Human approval.');
+      assert.equal(await page.title(), 'Spend less time on repetitive legal review | First Law');
+      for (const selector of ['h1, h2, h3', '.button, .header-contact, .text-link', '.eyebrow, .human-boundary', 'title']) {
+        for (const copy of await page.locator(selector).allTextContents()) {
+          assert.ok(!copy.includes('\u2014'), `Em dash forbidden: ${selector}: ${copy}`);
+        }
+      }
+      for (const copy of await page.locator('meta[content]').evaluateAll(nodes => nodes.map(n => n.content))) {
+        assert.ok(!copy.includes('\u2014'), `Em dash in metadata: ${copy}`);
+      }
+      assert.equal(await page.locator('.workflow-problem').innerText(), 'Recurring contract review consumes skilled time: your team repeatedly extracts terms, compares them with the same playbook and chases approvals.');
+      assert.equal(await page.locator('.workflow-benefit').innerText(), 'Your custom AI workflow structures the repeatable first pass. Reviewers get source-linked findings and focus on exceptions requiring judgment. Your pilot includes:');
       for (const key of ['og:title', 'twitter:title']) {
         assert.equal(await page.locator(`meta[name="${key}"], meta[property="${key}"]`).getAttribute('content'),
-          'Get repetitive legal work review-ready—without giving up control.');
+          'Spend less time on repetitive legal review.');
       }
       const deliverables = await page.locator('.workflow-steps').innerText();
       for (const phrase of ['Custom workflow & integrations', 'one or two agreed integrations',
@@ -53,12 +67,13 @@ const path = require('node:path');
         assert.ok(journey.includes(phrase), `Journey: ${phrase}`);
       }
       const visibleCopy = await page.locator('body').innerText();
+      assert.ok(!visibleCopy.includes('\u2014'), 'No em dashes anywhere in visible page copy');
       const firstPerson = visibleCopy.match(/\b(?:we(?:[’'](?:ll|re|ve|d))?|us|our|ours|ourselves|i|me|my|mine|myself)\b/gi) || [];
       assert.ok(firstPerson.length <= 3, `We-centred visible-copy regression: ${firstPerson}`);
       assert.ok(!/we design|our approach|show us the process/i.test(visibleCopy), 'Old company-centred narrative');
       for (const key of ['description', 'og:description', 'twitter:description']) {
         const copy = await page.locator(`meta[name="${key}"], meta[property="${key}"]`).getAttribute('content');
-        for (const phrase of ['Get repetitive legal work review-ready', 'custom AI automation', '21-day pilot from agreed scope', 'hosted APIs', 'private-cloud', 'local/self-hosted models', 'human approval']) {
+        for (const phrase of ['Spend less time on repetitive legal review', 'custom AI automation', 'first pass', 'source-linked findings', '21-day pilot from agreed scope', 'hosted APIs', 'private-cloud', 'local/self-hosted models', 'human approval']) {
           assert.ok(copy.includes(phrase), `${key}: ${phrase}`);
         }
       }
@@ -83,8 +98,6 @@ const path = require('node:path');
           return { text: a.textContent.trim(), y: box.top, bottom: box.bottom, height: box.height };
         })
       }));
-      // Measured immediately before the client-outcome revision, with the font loaded.
-      const baselineHeights = { 360: 4929, 768: 3417, 1440: 3240 };
       assert.ok(layout.height < baselineHeights[width] * 1.05, `Page growth must stay under 5% at ${width}: ${layout.height}`);
       assert.ok(layout.cta[0].bottom <= 640, 'Header CTA above a 640px fold');
       assert.equal(await page.locator('.header-contact').getAttribute('href'), 'mailto:robotics@firstlaw.io?subject=Discuss%20your%20workflow');
@@ -134,6 +147,8 @@ const path = require('node:path');
       assert.equal(await staticPage.locator('.hero-copy').isVisible(), true);
       const cta = await staticPage.locator('.hero .button').boundingBox();
       assert.ok(cta.y + cta.height <= 640, `No-JS CTA at ${width}`);
+      const noJsHeight = await staticPage.evaluate(() => document.documentElement.scrollHeight);
+      assert.ok(noJsHeight < baselineHeights[width] * 1.05, `No-JS height growth at ${width}`);
       await staticPage.screenshot({ path: path.join(output, `no-js-${width}.png`), fullPage: true });
       await staticPage.locator('.text-link').click();
       assert.equal(new URL(staticPage.url()).hash, '#workflow');
@@ -147,6 +162,10 @@ const path = require('node:path');
       assert.equal(await fallbackPage.evaluate(() => document.fonts.check('20px Editorial')), false);
       const fallbackCta = await fallbackPage.locator('.hero .button').boundingBox();
       assert.ok(fallbackCta.y + fallbackCta.height <= 640, `Fallback CTA at ${width}: ${fallbackCta.y + fallbackCta.height}`);
+      const fallbackHeight = await fallbackPage.evaluate(() => document.documentElement.scrollHeight);
+      assert.ok(fallbackHeight < baselineFallbackHeights[width] * 1.05, `Fallback height growth at ${width}`);
+      fallbackMetrics.push({ width, noJsHeight, noJsCtaBottom: cta.y + cta.height,
+        fallbackHeight, fallbackCtaBottom: fallbackCta.y + fallbackCta.height });
       const fallbackAudit = await new AxeBuilder({ page: fallbackPage }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
       assert.deepEqual(fallbackAudit.violations, [], `Fallback accessibility at ${width}`);
       await fallbackPage.screenshot({ path: path.join(output, `fallback-${width}.png`), fullPage: true });
@@ -154,7 +173,9 @@ const path = require('node:path');
       console.log(`PASS ${width}px: no-JS navigation/mailto/CTA; blocked-font overflow/CTA/axe AA`);
     }
     fs.writeFileSync(path.join(output, 'metrics.json'), JSON.stringify(metrics, null, 2));
+    fs.writeFileSync(path.join(output, 'fallback-metrics.json'), JSON.stringify(fallbackMetrics, null, 2));
     console.log(`Page metrics: ${JSON.stringify(metrics)}`);
+    console.log(`No-JS/fallback metrics: ${JSON.stringify(fallbackMetrics)}`);
     console.log(`Screenshots: ${output}`);
   } finally {
     await browser.close();

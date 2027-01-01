@@ -81,7 +81,7 @@ Measured immediately before and after this revision in Chrome, at 800px viewport
 
 Five sections retained. Desktop/tablet control-ledger row padding reduced from 20px to 12px; mobile typography and spacing unchanged. Source and browser tests require explicit custom AI, hosted and local/self-hosted messaging, conditional deployment selection and approval/source boundaries. Growth tests now compare against the immediately preceding source, strictly under 5%. All source, HTML, browser and axe checks pass. Full-page and hero screenshots at all three widths plus the mobile 404 visually inspected: no overlap, clipping, overflow or new decorative filler. Anti-slop self-assessment: **0/10 triggered tells; 0 compositional tells** (not an independent certification). Local artifacts: `/tmp/firstlaw-validation/ai-before/` and `/tmp/firstlaw-validation/ai-after/`. No push or deployment performed.
 
-### Client-outcome revision (current)
+### Client-outcome revision (historical)
 
 The earlier measurement tables above are historical. This revision leaves `styles.css` and the five-section architecture unchanged. SEO/OG/Twitter now lead with review-ready work and client control; the 404 header uses the same problem-led email CTA.
 
@@ -111,6 +111,37 @@ Chrome, device scale 1, 800px height, font ready; CTAs additionally checked at a
 Validation passed: dependency-free source checks; HTML validation for home/404; Chrome at 360/768/1440; SEO/OG/Twitter, copy, deliverables, journey, five sections and height guard; assets/font, anchors/mailto, overflow, console/network; axe WCAG 2.1 AA, keyboard skip/focus and reduced motion; mobile 404; no-JS navigation/email/CTA and blocked-font overflow/CTA/axe at every width. Home/hero, no-JS, fallback and 404 screenshots visually inspected. Automated accessibility is not certification. Local artifacts: `/tmp/firstlaw-validation/outcome-before/` and `/tmp/firstlaw-validation/outcome-after/`.
 
 Anti-slop self-assessment: **0/10 triggered tells (lower is better); 0 compositional tells** using the checklist below, not an independent score. No invented savings, accuracy, client results or unsupported speed claims. No push or deployment.
+
+### Clear problem and benefit revision (current)
+
+The five-section architecture remains unchanged. All production page copy, accessible labels and metadata now have **0 U+2014 em dashes** (`index.html`, `404.html` and the favicon SVG title). Historical notes in this README are not deployed page copy. No font sizes were reduced. Workflow-row spacing is modestly tighter; the mobile hero action margin is 18px instead of 22px.
+
+Exact hero:
+- Descriptor: “Custom AI automation for legal and compliance teams.”
+- Headline: “Spend less time on repetitive legal review.”
+- Support: “Your team repeatedly extracts the same terms, checks the same clauses and routes the same exceptions. Get a custom AI workflow that handles the repeatable first pass, links every finding to the source and sends exceptions to the right reviewer. Your team keeps the final decision.”
+- Outcomes: “Less manual checking · More consistent reviews · Clear exceptions · Human approval.”
+- CTA remains: “Request a 20-minute workflow call”.
+
+Exact flagship introduction:
+- Problem: “Recurring contract review consumes skilled time: your team repeatedly extracts terms, compares them with the same playbook and chases approvals.”
+- Benefit: “Your custom AI workflow structures the repeatable first pass. Reviewers get source-linked findings and focus on exceptions requiring judgment. Your pilot includes:”
+
+Concrete integrations, source-linked review summaries, exception routing, acceptance tests and staff handover remain. The platform/advice-only distinction is now in the custom-workflow deliverable. Scope / Pilot / Approve, conditional hosted/private-cloud/local-self-hosted model choice, source links and human approval remain. No guaranteed savings, accuracy percentages, turnaround promises or client results were added.
+
+SEO title: “Spend less time on repetitive legal review | First Law”. OG/Twitter title: “Spend less time on repetitive legal review.” All three descriptions: “Spend less time on repetitive legal review with custom AI automation. Structure the first pass with source-linked findings and human approval. A 21-day pilot from agreed scope; hosted APIs, private-cloud or local/self-hosted models selected with your team.”
+
+Chrome, device scale 1, 800px viewport height, display font ready. CTA visibility additionally checked at a real 640px viewport height. Baselines captured from the immediately preceding commit before edits.
+
+| Width | Before height | After height | Growth | Hero CTA bottom | No-JS height | Fallback before → after |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 360px | 5,049px | 5,239px | +3.76% | 633.33px | 5,239px | 4,944 → 5,135px (+3.86%) |
+| 768px | 3,363px | 3,518px | +4.61% | 547.78px | 3,518px | 3,293 → 3,448px (+4.71%) |
+| 1440px | 3,212px | 3,328px | +3.61% | 567.20px | 3,328px | 3,203 → 3,319px (+3.62%) |
+
+Validation: dependency-free source/reference/metadata/copy checks; HTML validation for home and 404; Chrome at 360/768/1440; exact hero and flagship copy; five sections; growth strictly under 5% in normal, no-JS and blocked-font modes; CTA entirely above 640px; font/assets, overflow, anchors/mailto, console/network, axe WCAG 2.1 AA, keyboard skip/focus and reduced motion; mobile 404; no-JS navigation/email; font-fallback accessibility. Dedicated em-dash guards cover h1/h2/h3, CTAs, eyebrows, display copy, metadata titles, all visible body text and accessible labels. Source parsing also rejects numeric HTML entities. Eight temporary mutation checks confirmed rejection in h1/h2/h3, CTA, SEO/OG/Twitter titles and eyebrow text, without modifying production source.
+
+Hero, full-page, no-JS, blocked-font and 404 screenshots visually inspected. No clipping, overlap or overflow found. Local artifacts: `/tmp/firstlaw-validation/problem-before/` and `/tmp/firstlaw-validation/problem-after/`. Anti-slop self-assessment: **0/10 triggered design tells; 0 compositional tells** using the checklist below, not independent certification. Automated prohibited-copy triggers: **0/5** (revolutionise, cutting-edge, seamless, unlock, transform your business). First-person tokens remain **1**. No push or deployment.
 
 ## Package — no deployment performed
 
@@ -164,4 +195,4 @@ Serve this output at the domain root `https://firstlaw.io/`; metadata and the 40
 | Generic identity replacing supplied typography/palette | No |
 | Decorative/repetitive filler obscuring the offer or CTA | No |
 
-Workflow rows, commercial sequence and control ledger preserve the editorial layout. Rust is reserved for signals, with darker rust text for AA contrast. Remaining trade-off: 5,049px on mobile is still an explanation-led service page; genuine pilot evidence can be added only when available, ideally replacing copy rather than extending it.
+Workflow rows, commercial sequence and control ledger preserve the editorial layout. Rust is reserved for signals, with darker rust text for AA contrast. Remaining trade-off: 5,239px on mobile is still an explanation-led service page; genuine pilot evidence can be added only when available, ideally replacing copy rather than extending it.

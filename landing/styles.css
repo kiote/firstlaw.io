@@ -76,8 +76,9 @@ h1 > span { color: var(--rust-text); }
 .section-heading h2 { margin-top: 20px; }
 .section-intro { max-width: 565px; font-size: 17px; margin-top: 20px; }
 .workflow .section-intro { color: #d4d4d3; }
-.workflow-steps { list-style: none; padding: 0; margin: 36px 0 0; }
-.workflow-steps li { display: grid; grid-template-columns: 35px 1fr 1.2fr; gap: 25px; border-top: 1px solid #556071; padding-block: 24px; align-items: baseline; }
+.workflow-benefit { margin-top: 8px; }
+.workflow-steps { list-style: none; padding: 0; margin: 28px 0 0; }
+.workflow-steps li { display: grid; grid-template-columns: 35px 1fr 1.2fr; gap: 25px; border-top: 1px solid #556071; padding-block: 22px; align-items: baseline; }
 .step-number { font: 12px/1.8 var(--mono); color: #e2a28c; }
 .workflow-steps p { color: #d4d4d3; font-size: 15px; }
 .human-boundary { display: grid; grid-template-columns: 150px 1fr; gap: 30px; border-block: 1px solid #556071; padding-block: 22px; margin-top: 8px; align-items: baseline; }
@@ -160,7 +161,7 @@ h1 > span { color: var(--rust-text); }
   h1 { font-size: clamp(48px, 10.9vw, 65px); line-height: 1.02; }
   .hero h1 { font-size: clamp(44px, 10vw, 54px); }
   .hero-copy { margin-top: 22px; font-size: 16px; }
-  .hero-actions { gap: 10px; margin-top: 22px; }
+  .hero-actions { gap: 10px; margin-top: 18px; }
   .button { padding: 14px 16px; gap: 12px; font-size: 13px; }
   .cta-note { font-size: 12px; }
   .hero-note { margin-top: 28px; border-top-width: 2px; padding-top: 16px; }
