@@ -53,7 +53,7 @@ dd { margin: 0; }
 h1 { font-size: clamp(66px, 6.3vw, 90px); line-height: .99; letter-spacing: -.03em; }
 h1 > span { color: var(--rust-text); }
 .hero h1 { font-size: clamp(48px, 4.5vw, 64px); line-height: 1.02; }
-.hero-context { margin-top: 12px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.hero-context { margin-top: 18px; max-width: 650px; font-size: 13px; line-height: 1.6; color: var(--muted); }
 .hero-copy { font-size: 18px; line-height: 1.65; max-width: 650px; margin-top: 24px; }
 .hero-actions { display: flex; align-items: start; flex-direction: column; gap: 12px; margin-top: 24px; }
 .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 20px; background: var(--navy); color: var(--ivory); text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.4; border: 1px solid var(--navy); transition: background-color .15s, color .15s; }
@@ -129,8 +129,16 @@ h1 > span { color: var(--rust-text); }
 .pilot-included ul { padding-left: 20px; margin: 0; font-size: 15px; }
 .pilot-included li + li { margin-top: 6px; }
 .deployment-choice { max-width: 980px; margin-top: 28px; font-size: 16px; }
-.offering-page .dark-section .offering-ledger { border-top-color: var(--ivory); }
-.offering-page .dark-section .offering-ledger > div { border-bottom-color: #556071; }
+.dark-section .offering-ledger { border-top-color: var(--ivory); }
+.dark-section .offering-ledger > div { border-bottom-color: #556071; }
+.service-steps li { border-top-color: var(--line); padding-block: 18px; }
+.workflow .offering-ledger > div { padding-block: 16px; }
+body:not(.offering-page) .contact-layout { padding-block: 48px; }
+.service-steps .step-number { color: var(--rust-text); }
+.service-steps p { color: var(--navy); }
+.alternative-offering { border-top: 2px solid var(--navy); margin-top: 28px; padding-top: 22px; }
+.alternative-offering p { max-width: 960px; margin-top: 16px; font-size: 15px; }
+.contact .text-link { display: inline-block; margin-top: 16px; }
 .offering-page .dark-section dd, .offering-page .dark-section .offering-note, .pilot-flow p { color: #d4d4d3; }
 .offering-page .contact .text-link { display: inline-block; margin-top: 16px; }
 @media (max-width: 800px) {

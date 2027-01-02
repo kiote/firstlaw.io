@@ -11,8 +11,8 @@ const offering = require('./offering.json');
 (async () => {
   const root = path.resolve(__dirname, '..');
   const baseUrl = process.env.BASE_URL || 'http://127.0.0.1:4173/';
-  const output = process.env.SCREENSHOT_DIR || '/tmp/firstlaw-validation/offering-after';
-  // Compact pain-first homepage at the preceding commit; no growth in any mode.
+  const output = process.env.SCREENSHOT_DIR || '/tmp/firstlaw-validation/managed-after';
+  // Previous compact homepage; preserve its maximum height in every mode.
   const baselineHeights = { 360: 5373, 768: 3588, 1440: 3343 };
   const baselineFallbackHeights = { 360: 5364, 768: 3579, 1440: 3333 };
   const metrics = [], fallbackMetrics = [];
@@ -54,6 +54,10 @@ const offering = require('./offering.json');
     for (const href of new Set(links)) {
       const url = new URL(href);
       if (url.origin !== new URL(baseUrl).origin) continue;
+      if (url.pathname === new URL(page.url()).pathname && url.hash) {
+        assert.equal(await page.locator(`[id="${decodeURIComponent(url.hash.slice(1))}"]`).count(), 1, `Local anchor ${href}`);
+        continue;
+      }
       const response = await page.request.get(url.href);
       assert.equal(response.status(), 200, `Internal link ${href}`);
       if (url.hash) {
@@ -80,7 +84,11 @@ const offering = require('./offering.json');
         assert.equal((await page.locator(selector).textContent()).replace(/\s+/g, ' ').trim(), copy, selector);
       }
       assert.deepEqual(await page.locator('.symptom-list li').allTextContents(), expected.symptoms);
-      assert.deepEqual(await page.locator('.discovery-result li').allTextContents(), expected.discovery);
+      for (const [selector, phrases] of Object.entries(expected.required)) {
+        const text = (await page.locator(selector).textContent()).replace(/\s+/g, ' ');
+        for (const phrase of phrases) assert.ok(text.includes(phrase), `${selector}: ${phrase}`);
+      }
+      assert.equal(await page.locator('a[href="/offering/#implementation"]').count(), 1);
       assert.equal(await page.title(), expected.title);
       for (const key of ['og:title', 'twitter:title']) {
         assert.equal(await page.locator(`meta[name="${key}"], meta[property="${key}"]`).getAttribute('content'), expected.socialTitle);
@@ -95,7 +103,7 @@ const offering = require('./offering.json');
       }
       assert.equal(await page.locator('.header-contact').getAttribute('href'), expected.href);
       assert.equal(await page.locator('.hero .cta-note').innerText(), 'Email to start a conversation. No booking system.');
-      assert.ok((await page.locator('.workflow-steps').innerText()).includes('one or two agreed integrations'));
+      assert.ok((await page.locator('.workflow-steps').innerText()).includes('We correct within scope'));
       await wording(page);
       const height = await layoutChecks(page, width, baselineHeights[width]);
       const layout = await page.evaluate(() => ({
@@ -131,12 +139,15 @@ const offering = require('./offering.json');
       await page.emulateMedia({ reducedMotion: 'reduce' });
       assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
       assert.deepEqual(errors, [], `Console/network ${width}`);
-      console.log(`PASS ${width}px: pain-first copy/SEO, sections, height, assets/font, anchors/mailto, overflow, axe AA, focus, reduced motion, console/network`);
+      console.log(`PASS ${width}px: managed-preparation copy/SEO, sections, height, assets/font, anchors/mailto, overflow, axe AA, focus, reduced motion, console/network`);
       await context.close();
     }
     const errorContext = await browser.newContext({ viewport: { width: 360, height: 800 } });
     const errorPage = await errorContext.newPage();
-    await errorPage.goto(new URL('404.html', baseUrl).href, { waitUntil: 'networkidle' });
+    const missing = await errorPage.goto(new URL('missing/nested/page/', baseUrl).href, { waitUntil: 'networkidle' });
+    assert.equal(missing.status(), 404, 'Real missing route returns HTTP 404');
+    assert.equal((await errorPage.locator('h1').innerText()).replace(/\s+/g, ' '), 'This page is outside the workflow.');
+    assert.equal(await errorPage.locator('meta[name="robots"]').getAttribute('content'), 'noindex');
     assert.equal(await errorPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await wording(errorPage);
     await internalLinks(errorPage);
@@ -149,6 +160,11 @@ const offering = require('./offering.json');
       for (const mode of ['no-js', 'fallback']) {
         const context = await browser.newContext({ javaScriptEnabled: mode !== 'no-js', viewport: { width, height: 640 }, deviceScaleFactor: 1 });
         const page = await context.newPage();
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        page.on('console', msg => { if (msg.type() === 'error' && !(mode === 'fallback' && msg.text().includes('ERR_FAILED'))) errors.push(msg.text()); });
+        page.on('requestfailed', req => { if (!(mode === 'fallback' && req.url().endsWith('.otf'))) errors.push(req.url()); });
+        page.on('response', res => { if (res.status() >= 400) errors.push(`${res.status()} ${res.url()}`); });
         if (mode === 'fallback') await page.route('**/*.otf', route => route.abort());
         await page.goto(baseUrl, { waitUntil: 'networkidle' });
         await page.evaluate(() => document.fonts.ready);
@@ -159,6 +175,14 @@ const offering = require('./offering.json');
         assert.equal(await page.locator('.hero .button').getAttribute('href'), expected.href);
         assert.equal(await page.locator('#discovery').isVisible(), true);
         await wording(page);
+        await internalLinks(page);
+        await page.keyboard.press('Tab');
+        assert.ok(await page.locator('.skip-link').evaluate(el => el === document.activeElement), 'Degraded-mode skip link first');
+        await page.keyboard.press('Enter');
+        assert.equal(new URL(page.url()).hash, '#main');
+        await page.locator('.hero .button').focus();
+        assert.equal(await page.locator('.hero .button').evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
+        await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); });
         if (mode === 'fallback') {
           assert.equal(await page.evaluate(() => document.fonts.check('20px Editorial')), false);
           await audit(page);
@@ -170,8 +194,9 @@ const offering = require('./offering.json');
         assert.equal(new URL(page.url()).pathname, '/offering/');
         await page.locator('.contact a[href="/"]').click();
         assert.equal(new URL(page.url()).pathname, '/');
+        assert.deepEqual(errors, [], `Home console/network ${width} ${mode}`);
         await context.close();
-        console.log(`PASS ${width}px ${mode}: height, CTA above 640, overflow, navigation/mailto, wording${mode === 'fallback' ? ', axe AA' : ''}`);
+        console.log(`PASS ${width}px ${mode}: height, CTA above 640, overflow, navigation/mailto, keyboard/focus, console/network, wording${mode === 'fallback' ? ', axe AA' : ''}`);
       }
       fallbackMetrics.push(modeMetrics);
     }
@@ -204,7 +229,7 @@ const offering = require('./offering.json');
         for (const [selector, copy] of Object.entries(offering.copy)) assert.equal((await page.locator(selector).textContent()).replace(/\s+/g, ' ').trim(), copy, selector);
         for (const [selector, phrases] of Object.entries(offering.required)) {
           const text = (await page.locator(selector).textContent()).replace(/\s+/g, ' ');
-          for (const phrase of phrases) assert.ok((phrase === 'not a specification' ? await page.locator('main').textContent() : text).includes(phrase), `${selector}: ${phrase}`);
+          for (const phrase of phrases) assert.ok(text.includes(phrase), `${selector}: ${phrase}`);
         }
         assert.deepEqual(await page.locator('main > section').evaluateAll(nodes => nodes.map(n => n.id || n.classList[0])), offering.sections);
         assert.deepEqual((await page.locator('.pilot-flow li').allTextContents()).map(s => s.trim()), offering.flow);
